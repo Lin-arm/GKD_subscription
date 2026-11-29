@@ -350,7 +350,7 @@ export default defineGkdApp({
           name: '小说阅读页',
           activityIds: '.reader.ui.ReaderActivity',
           matches: [
-            '[text="开启推送通知"][visibleToUser=true]',
+            '[text="开启推送提醒" || text="开启推送通知"][visibleToUser=true]',
             '[text="取消"][visibleToUser=true]',
           ],
           snapshotUrls: 'https://i.gkd.li/i/27190449',
