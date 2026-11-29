@@ -405,6 +405,25 @@ export default defineGkdApp({
       ],
     },
     {
+      key: 25,
+      name: '局部广告-可能想认识的人',
+      desc: '点击x掉',
+      rules: [
+        {
+          fastQuery: true,
+          actionCd: 300,
+          activityIds: '.activity.SplashActivity',
+          matches:
+            '[text="可能想认识的人"] < [childCount=2] < [index=0] + AbsListView >2 @ImageView[clickable=true] - [vid="result_layout"] > [text="添加"]',
+          snapshotUrls: [
+            'https://i.gkd.li/i/35564627',
+            'https://i.gkd.li/i/35564711',
+          ],
+          exampleUrls: 'https://e.gkd.li/c0a73731-df38-4324-8965-bdf83bb2b12c',
+        },
+      ],
+    },
+    {
       key: 27,
       name: '功能类-自动领取群聊红包',
       desc: '自己发的红包、专属红包、口令红包、私聊红包不领',
