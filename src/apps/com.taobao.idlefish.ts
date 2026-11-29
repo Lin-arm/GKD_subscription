@@ -100,7 +100,6 @@ export default defineGkdApp({
       name: '分段广告-信息流广告',
       desc: '警告⚠️: 该规则有可能会误触,请谨慎开启', // https://github.com/AIsouler/GKD_subscription/issues/828
       fastQuery: true,
-      forcedTime: 100000,
       rules: [
         {
           key: 1,
@@ -118,14 +117,14 @@ export default defineGkdApp({
             '.detail.DetailActivity',
           ],
           matches:
-            '@[longClickable=true][childCount=0][height>width] < [childCount>1] >(1,3,4) [text="广告"][visibleToUser=true]',
+            '@[longClickable=true][childCount=0][height>width.plus(150)] < [childCount>1] >(1,3,4) [text="广告"][visibleToUser=true]',
           snapshotUrls: [
             'https://i.gkd.li/i/19604324',
             'https://i.gkd.li/i/29751786',
             'https://i.gkd.li/i/29753749', //同城商品页
             'https://i.gkd.li/i/31875408',
           ],
-          excludeSnapshotUrls: 'https://i.gkd.li/i/29753324', // 广告的上半部分被遮住时,[长按]广告不会出现弹窗, 用 [height>width] 排除
+          excludeSnapshotUrls: 'https://i.gkd.li/i/35563873', // 广告的上半部分被遮住时,[长按]广告不会出现弹窗, 用 [height>width.plus(150)] 排除,防止重复触发[长按]
           exampleUrls: 'https://e.gkd.li/738c623e-58fe-45a1-9a28-957f0f812c72',
         },
         {
@@ -144,13 +143,15 @@ export default defineGkdApp({
           key: 20,
           name: '②点击[引起不适]',
           preKeys: [1, 2, 3, 20], //有时候需点击第2次,故包含 key20 自身
+          matchRoot: true,
+          forcedTime: 3600000,
           actionCd: 500,
           actionDelay: 50, // 在首页时点击太早容易误触
           activityIds: [
             'com.idlefish.flutterbridge.flutterboost.boost.FishFlutterBoostActivity',
             'com.idlefish.flutterbridge.flutterboost.boost.FishFlutterBoostTransparencyActivity',
           ],
-          matches: '[desc="引起不适"][visibleToUser=true]',
+          matches: '[visibleToUser=true][desc="引起不适"]',
           snapshotUrls: [
             'https://i.gkd.li/i/19593500',
             'https://i.gkd.li/i/19603913',
