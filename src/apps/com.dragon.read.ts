@@ -353,7 +353,10 @@ export default defineGkdApp({
             '[text="开启推送提醒" || text="开启推送通知"][visibleToUser=true]',
             '[text="取消"][visibleToUser=true]',
           ],
-          snapshotUrls: 'https://i.gkd.li/i/27190449',
+          snapshotUrls: [
+            'https://i.gkd.li/i/27190449',
+            'https://i.gkd.li/i/35578824',
+          ],
         },
         {
           key: 2,
