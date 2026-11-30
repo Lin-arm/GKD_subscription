@@ -25,7 +25,7 @@ export default defineGkdGlobalGroups([
         key: 0,
         // 防止误触
         excludeMatches:
-          '([text="Submit" || text="书签" || text="NEXT" || text="覆盖" || text*="阅读并同意" || text="跳过空白"][visibleToUser=true]) || ([text*="搜索" || text="历史记录" || text$="在搜"][text.length>3 && text.length<7][visibleToUser=true]) || ([text$="设置" || text*="跳过片"][text.length<10][visibleToUser=true]) || ([text^="选择"][text*="偏好" || text*="兴趣" || text*="喜好" || text*="行业"][text.length<10][visibleToUser=true])',
+          '([text="Submit" || text="书签" || text="NEXT" || text="覆盖" || text*="阅读并同意" || text="跳过空白"][visibleToUser=true]) || ([text*="搜索" || text="历史记录" || text$="在搜"][text.length>3 && text.length<7][visibleToUser=true]) || ([text$="设置" || text*="跳过片"][text.length<10][visibleToUser=true]) || ([text^="选择"][text*="偏好" || text*="兴趣" || text*="喜好" || text*="行业"][text.length<10][visibleToUser=true])', //0️⃣
         anyMatches: [
           '[text*="跳过"][text.length<10][width<500 && height<300][visibleToUser=true]', //1️⃣
           '@[name$="View" || name$="LinearLayout"][clickable=true][childCount<3][width<300 && height<200] -(1,2) [text^="互动广告" || text="广告"][visibleToUser=true]', //2️⃣
@@ -77,16 +77,38 @@ export default defineGkdGlobalGroups([
       {
         key: 1, // 字节(穿山甲)SDK
         anyMatches: [
-          '@View[text=null][clickable=true][childCount=0][visibleToUser=true][width<200&&height<200] +(1,2) TextView[index=parent.childCount.minus(1)][childCount=0] <n FrameLayout[childCount>2][text=null][desc=null] >(n+6) [text*="第三方应用" || text*="扭动手机" || text*="点击或上滑" || text*="省钱好物" || text*="扭一扭"][visibleToUser=true]',
-          'FrameLayout > FrameLayout[childCount>2][text=null][desc=null] > @View[text=null][clickable=true][childCount=0][visibleToUser=true][width<200&&height<200] +(1,2) TextView[index=parent.childCount.minus(1)][childCount=0][visibleToUser=true]',
+          '@View[text=null][clickable=true][childCount=0][visibleToUser=true][width<200 && height<200] -(1,2) FrameLayout[text=null][desc=null][(childCount=1 && parent.childCount>2 && parent.getChild(parent.childCount.minus(1)).name$="TextView") || (childCount=3 && getChild(2).name$="TextView")] >(n+6) [text*="第三方应用" || text*="扭动手机" || text*="点击或上滑" || text*="省钱好物" || text*="扭一扭"][visibleToUser=true]', //4️⃣
+          '@View[text=null][clickable=true][childCount=0][visibleToUser=true][width<200 && height<200] <n FrameLayout[childCount>2 && childCount<6][text=null][desc=null] >(1,2) TextView[index=parent.childCount.minus(1)][childCount=0][visibleToUser=true][width<150 && width>height.times(2)]', //5️⃣ 无快查版
         ],
         snapshotUrls: [
+          //4️⃣  (childCount=1 && parent.childCount>2 && parent.getChild(parent.childCount.minus(1)).name$="TextView")
           'https://i.gkd.li/i/19685971', // +(1,2)
           'https://i.gkd.li/i/19701216', // +(1,2)
           'https://i.gkd.li/i/20262130',
           'https://i.gkd.li/i/20768349',
           'https://i.gkd.li/i/20883248', // >(n+6)
           'https://i.gkd.li/i/23549504', // text*="扭一扭"
+          'https://i.gkd.li/i/30968922', // 知乎
+
+          //4️⃣  (childCount=3 && getChild(2).name$="TextView")
+          'https://i.gkd.li/i/34136348',
+          'https://i.gkd.li/i/34367435',
+          'https://i.gkd.li/i/35538338',
+
+          //5️⃣
+          'https://i.gkd.li/i/31332983', // 知乎(无快查)
+        ],
+      },
+      {
+        key: 2, // 字节(穿山甲)SDK 新
+        matches:
+          '@ImageView[visibleToUser=true] < [childCount=1][width<200 && height<200] < ViewGroup[width>=720] <n ViewGroup[id=null][text=null][desc.length=6][childCount=5][parent.desc="virtualNode"] >4 [text*="第三方应用" || text*="扭动手机" || text*="点击或上滑" || text*="省钱好物" || text*="扭一扭" || text="向上滑动"][visibleToUser=true]', //6️⃣
+        snapshotUrls: [
+          'https://i.gkd.li/i/32141142',
+          'https://i.gkd.li/i/32436976',
+          'https://i.gkd.li/i/32437199',
+          'https://i.gkd.li/i/35126957',
+          'https://i.gkd.li/i/33348748',
         ],
       },
     ],
