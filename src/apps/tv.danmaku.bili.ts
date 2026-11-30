@@ -978,5 +978,19 @@ export default defineGkdApp({
         },
       ],
     },
+    {
+      key: 35,
+      name: '全屏广告-视频暂停时的广告',
+      desc: 'x掉',
+      rules: [
+        {
+          activityIds:
+            'com.bilibili.ship.theseus.detail.UnitedBizDetailsActivity',
+          matches: '@[clickable=true] > [desc="关闭暂停页"] + Button',
+          snapshotUrls: 'https://i.gkd.li/i/35617837',
+          exampleUrls: 'https://e.gkd.li/6caaac84-332b-4027-8f43-28cbf717c409',
+        },
+      ],
+    },
   ],
 });
