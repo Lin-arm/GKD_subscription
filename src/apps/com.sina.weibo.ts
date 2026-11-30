@@ -392,5 +392,20 @@ export default defineGkdApp({
         },
       ],
     },
+    {
+      key: 31,
+      name: '全屏广告-连续签到弹窗',
+      desc: '用户任务中心, 点击x掉弹窗',
+      rules: [
+        {
+          fastQuery: true,
+          activityIds: '.browser.WeiboBrowser',
+          matches:
+            '@TextView <3 View < View <2 WebView[text="用户任务中心"] < WebView < [vid="webview_container"]',
+          snapshotUrls: 'https://i.gkd.li/i/35618150',
+          exampleUrls: 'https://e.gkd.li/d1c32315-a360-440d-8a87-d0e810a01377',
+        },
+      ],
+    },
   ],
 });
