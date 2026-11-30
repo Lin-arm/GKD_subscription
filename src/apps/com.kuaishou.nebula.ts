@@ -287,5 +287,33 @@ export default defineGkdApp({
         },
       ],
     },
+    {
+      key: 11,
+      name: '功能类-[上滑]继续看短剧',
+      desc: '出现 广告 时上滑跳过, ①读秒结束后[上滑]',
+      rules: [
+        {
+          key: 1,
+          name: '①读秒结束后[上滑]',
+          fastQuery: true,
+          swipeArg: {
+            start: {
+              x: 'screenWidth/2',
+              y: 'screenHeight * 0.7',
+            },
+            end: {
+              x: 'screenWidth/2',
+              y: 'screenHeight * 0.3',
+            },
+            duration: 200,
+          },
+          activityIds: 'com.yxcorp.gifshow.detail.PhotoDetailActivity',
+          matches: '[text="上滑继续观看短剧"][visibleToUser=true]',
+          snapshotUrls: 'https://i.gkd.li/i/35619315',
+          excludeSnapshotUrls: 'https://i.gkd.li/i/35619320', //读秒未结束
+          exampleUrls: 'https://e.gkd.li/f5557427-9a17-4a7c-82de-d2d3ebdcfa9d',
+        },
+      ],
+    },
   ],
 });
