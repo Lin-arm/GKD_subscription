@@ -25,8 +25,9 @@ export default defineGkdApp({
             'https://i.gkd.li/i/14782884',
             'https://i.gkd.li/i/12813235',
             'https://i.gkd.li/i/14782897',
-            'https://i.gkd.li/i/17182889',
+            'https://i.gkd.li/i/35698900',
           ],
+          exampleUrls: 'https://e.gkd.li/5c1d176a-8079-49fe-bd20-559e4f43273b',
         },
         {
           key: 1,
@@ -36,7 +37,16 @@ export default defineGkdApp({
           snapshotUrls: 'https://i.gkd.li/i/24359526',
         },
         {
-          key: 2, //无快查
+          key: 2,
+          activityIds: 'com.x.android.main.MainActivity',
+          matches:
+            '@[desc="广告选项"][clickable=true] - [visibleToUser=false] >6 [text="广告"]',
+          snapshotUrls: 'https://i.gkd.li/i/35698390',
+          excludeSnapshotUrls:
+            'https://e.gkd.li/ec4acf78-2425-4398-ae26-1da0a2f3e060',
+        },
+        {
+          key: 3, //无快查
           activityIds: 'com.x.android.main.MainActivity',
           matches:
             '[text^="Ad" || getChild(0).text$="推广"] <n [childCount>5] > [visibleToUser=true][desc="发帖选项"]',
@@ -63,11 +73,14 @@ export default defineGkdApp({
         },
         {
           key: 11, //无快查
-          preKeys: [2],
+          preKeys: [2, 3],
           activityIds: 'com.x.android.main.MainActivity',
           matches:
-            '@[clickable=true] > [visibleToUser=true][text^="我不喜" || text^="屏蔽" || text^="封鎖" || text^="Block"]',
-          snapshotUrls: 'https://i.gkd.li/i/29085445',
+            '@[clickable=true] > [visibleToUser=true][text^="我不喜" || text^="屏蔽" || text^="封鎖" || text^="Block" || text*="广告不感兴趣"]',
+          snapshotUrls: [
+            'https://i.gkd.li/i/29085445',
+            'https://i.gkd.li/i/35698497',
+          ],
         },
       ],
     },
