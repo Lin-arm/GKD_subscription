@@ -84,5 +84,20 @@ export default defineGkdApp({
         },
       ],
     },
+    {
+      key: 4,
+      name: '功能类-自动关闭看视频领奖励',
+      desc: '检测[^观看视频 & $奖励] -> [下次再看]',
+      rules: [
+        {
+          fastQuery: true,
+          activityIds: '.activity.my.mission.MissionActivity',
+          matches:
+            '[text^="观看视频"][text$="奖励"][visibleToUser=true] +2 * > LinearLayout > TextView[text="下次再看"][clickable=true]',
+          snapshotUrls: 'https://i.gkd.li/i/35688580',
+          exampleUrls: 'https://e.gkd.li/42091f52-373e-49dd-b445-e4979f2dfb5b',
+        },
+      ],
+    },
   ],
 });
