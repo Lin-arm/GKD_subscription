@@ -3,6 +3,7 @@ import { defineGkdApp } from '@gkd-kit/define';
 export default defineGkdApp({
   id: 'com.kuangxiangciweimao.novel',
   name: '刺猬猫阅读',
+  // 快查根模板: `[id="app"] <<2 WebView <<4 [id="android:id/content"]`
   groups: [
     {
       key: 0,
@@ -53,6 +54,33 @@ export default defineGkdApp({
           activityIds: '.activity.frame.MainFrameActivity',
           matches: 'Button[text="签到"]',
           snapshotUrls: 'https://i.gkd.li/i/16897712',
+        },
+      ],
+    },
+    {
+      key: 3,
+      name: '全屏广告-Sigmob[广告商]',
+      fastQuery: true,
+      activityIds: 'com.sigmob.sdk.base.common.PortraitTransparentAdActivity',
+      rules: [
+        {
+          key: 0,
+          name: '跳过按钮',
+          matches:
+            '@[text="跳过"][visibleToUser=true] <<(5-n) [id="ad_area"] <<2 * -> View[index=parent.childCount.minus(1)][getChild(1).text="广告"] <n [id="app"] <<2 WebView <<4 [id="android:id/content"]',
+          snapshotUrls: 'https://i.gkd.li/i/35687946',
+          exampleUrls: 'https://e.gkd.li/89a22351-7897-4ab2-8583-c5e84a6460d4',
+        },
+        {
+          key: 1,
+          name: 'x按钮',
+          matches:
+            '@TextView[width<105 && height<105][text=""] - [text="反馈"][visibleToUser=true] < [id="ad_area"] <<2 * -> View[index=parent.childCount.minus(1)][getChild(1).text="广告"] <n [id="app"] <<2 WebView <<4 [id="android:id/content"]',
+          snapshotUrls: [
+            'https://i.gkd.li/i/35688301', // 倒计时ing...
+            'https://i.gkd.li/i/35688041',
+          ],
+          exampleUrls: 'https://e.gkd.li/454ff9fe-ba54-41ca-9e7e-7d1e5536d630',
         },
       ],
     },
