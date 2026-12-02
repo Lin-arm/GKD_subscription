@@ -309,10 +309,19 @@ export default defineGkdApp({
       desc: '有时(大部分时候)误杀太大',
       rules: [
         {
+          key: 0,
           fastQuery: true,
           activityIds: 'com.twitter.tweetdetail.TweetDetailActivity',
-          matches: 'RelativeLayout > [vid="content"][visibleToUser=true]',
+          matches: '@[clickable=true] > [text="显示可能的垃圾信息"]',
           snapshotUrls: 'https://i.gkd.li/i/25461441',
+        },
+        {
+          key: 1,
+          activityIds: 'com.x.android.main.MainActivity',
+          matches:
+            '@[clickable=true] > [visibleToUser=true][text="显示可能的垃圾信息"]',
+          snapshotUrls: 'https://i.gkd.li/i/35738279',
+          excludeSnapshotUrls: 'https://i.gkd.li/i/35740612', //已显示...
         },
       ],
     },
