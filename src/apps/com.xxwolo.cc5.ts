@@ -66,5 +66,18 @@ export default defineGkdApp({
         },
       ],
     },
+    {
+      key: 3,
+      name: '青少年模式-未成年人模式提醒',
+      desc: '点击[不再提醒]',
+      activityIds: 'com.cece.app.MainActivity',
+      rules: [
+        {
+          matches:
+            '@[desc="不再提醒"][clickable=true] - [desc="开启未成年人模式"]',
+          snapshotUrls: 'https://i.gkd.li/i/35824588',
+        },
+      ],
+    },
   ],
 });
