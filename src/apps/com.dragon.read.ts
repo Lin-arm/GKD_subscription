@@ -614,6 +614,22 @@ export default defineGkdApp({
             'https://e.gkd.li/4fc71629-5b01-4c60-a356-0b89c3b7e162',
           ],
         },
+        {
+          key: 3,
+          name: '③剧评详情-点击[展开n条回复]',
+          activityIds:
+            'com.dragon.community.impl.comment.playlet.detail.page.CSSPlayletCommentDetailsActivity',
+          matches: '@[clickable=true] > [text^="展开"][text$="条回复"]',
+          snapshotUrls: 'https://i.gkd.li/i/35778727',
+        },
+        {
+          key: 4,
+          name: '③点击[更多]展开长剧评',
+          activityIds: '.component.shortvideo.impl.ShortSeriesActivity',
+          matches:
+            '[text="回复"] -n [vid="content_text"] > [text="更多"][clickable=true]',
+          snapshotUrls: 'https://i.gkd.li/i/35778731',
+        },
       ],
     },
     {
