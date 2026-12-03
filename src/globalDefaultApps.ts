@@ -387,6 +387,7 @@ export const openAdBlackListAppIDs = new Set([
   'com.coloros.weather2', // 天气
   'com.yingyonghui.market', // 应用汇 (误触的节点较多 https://i.gkd.li/i/32155468 )
   'com.bambulab.creator', // Bambu Handy 误触 https://i.gkd.li/i/32977389
+  'com.feeyo.vz.pro.cdm', // 飞常准业内版 单独适配 https://github.com/Lin-arm/GKD_subscription/issues/536
 ]);
 
 // 更新提示黑名单
