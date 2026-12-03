@@ -204,5 +204,22 @@ export default defineGkdApp({
         },
       ],
     },
+    {
+      key: 8,
+      name: '功能类-确认[来历不明的应用]',
+      desc: '点击[继续]',
+      rules: [
+        {
+          fastQuery: true,
+          activityIds: '.PackageInstallerActivity',
+          matches: [
+            '[text^="来历不明的应用"][visibleToUser=true]',
+            '[text="继续"][clickable=true]',
+          ],
+          snapshotUrls: 'https://i.gkd.li/i/35801537',
+          exampleUrls: 'https://e.gkd.li/baf70a8b-a8e6-413f-b523-f35e6b323d3c',
+        },
+      ],
+    },
   ],
 });
