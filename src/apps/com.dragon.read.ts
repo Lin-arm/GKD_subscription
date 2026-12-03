@@ -169,6 +169,14 @@ export default defineGkdApp({
             'TextureView < FrameLayout + FrameLayout > TextView[text="关闭"][clickable=true][visibleToUser=true]',
           snapshotUrls: 'https://i.gkd.li/i/34167893',
         },
+        {
+          key: 9,
+          name: '金币奖励弹窗',
+          activityIds: '.pages.main.MainFragmentActivity',
+          matches:
+            '@[desc="close button"][clickable=true][visibleToUser=true] - [childCount=6]',
+          snapshotUrls: 'https://i.gkd.li/i/35824585',
+        },
       ],
     },
     {
