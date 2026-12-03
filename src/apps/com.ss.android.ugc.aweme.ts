@@ -220,6 +220,7 @@ export default defineGkdApp({
             'https://i.gkd.li/i/14740312', //添加抖音商城到桌面
             'https://i.gkd.li/i/14325749', //开启搜索组件到桌面
             'https://i.gkd.li/i/18009276', //添加火花桌面小组件
+            'https://i.gkd.li/i/35779723', //添加「抖音直播」到手机桌面
           ],
           exampleUrls: 'https://e.gkd.li/c3980f6b-5459-45fe-b317-5bdc561319dc',
         },
