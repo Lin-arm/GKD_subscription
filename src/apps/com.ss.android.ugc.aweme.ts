@@ -132,6 +132,7 @@ export default defineGkdApp({
             '.profile.ui.UserProfileActivity',
             '.detail.ui.DetailActivity',
             '.setting.serverpush.ui.PushSettingManagerActivity',
+            '.search.activity.SearchResultActivity',
           ],
           matches: [
             'TextView[text$="提醒" || text$="通知"][text.length>5][visibleToUser=true]',
@@ -146,6 +147,7 @@ export default defineGkdApp({
             'https://i.gkd.li/i/18419574', // 私信通知
             'https://i.gkd.li/i/18417891', // 朋友消息通知
             'https://i.gkd.li/i/29828761', // 保持现状
+            'https://i.gkd.li/i/35824583', // 搜索结果页
           ],
         },
       ],
