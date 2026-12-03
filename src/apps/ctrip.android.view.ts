@@ -59,9 +59,12 @@ export default defineGkdApp({
           activityIds:
             'ctrip.android.publicproduct.home.business.activity.CtripHomeActivity',
           matches:
-            '@ImageView[childCount=0][clickable=true][visibleToUser=true][width<120 && height<120] < RelativeLayout[childCount=1] < RelativeLayout[childCount=2] < [id="android:id/content"]',
+            '@[id="ctrip.android.view:id/a"][clickable=true][childCount=0][width<100][height<100] < [childCount=2] <<(10-n) [id="android:id/content"]',
           exampleUrls: 'https://e.gkd.li/065da3a4-b746-4ec7-a681-a6fd687c5f70',
-          snapshotUrls: 'https://i.gkd.li/i/20921664',
+          snapshotUrls: [
+            'https://i.gkd.li/i/20921664',
+            'https://i.gkd.li/i/35824584',
+          ],
         },
       ],
     },
