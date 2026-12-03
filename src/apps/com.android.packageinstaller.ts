@@ -210,8 +210,12 @@ export default defineGkdApp({
       desc: '点击[继续]',
       rules: [
         {
-          matches:
-            'TextView[text^="来历不明的应用"] <<n [id="android:id/parentPanel"] >n Button[text="继续"]',
+          fastQuery: true,
+          activityIds: '.PackageInstallerActivity',
+          matches: [
+            '[text^="来历不明的应用"][visibleToUser=true]',
+            '[text="继续"][clickable=true]',
+          ],
           snapshotUrls: 'https://i.gkd.li/i/35801537',
           exampleUrls: 'https://e.gkd.li/baf70a8b-a8e6-413f-b523-f35e6b323d3c',
         },
