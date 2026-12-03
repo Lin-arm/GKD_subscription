@@ -74,7 +74,7 @@ export default defineGkdApp({
       rules: [
         {
           matches:
-            '@[desc="不再提醒"][clickable=true] - [desc="开启未成年人模式"]',
+            '@[desc="不再提醒"][clickable=true] -n ImageView < [desc^="未成年人模式\n"][visibleToUser=true] < View[index=parent.childCount.minus(1)] <n * <<(6-n) [id="android:id/content"]',
           snapshotUrls: 'https://i.gkd.li/i/35824588',
         },
       ],
