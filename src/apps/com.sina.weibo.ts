@@ -407,5 +407,18 @@ export default defineGkdApp({
         },
       ],
     },
+    {
+      key: 32,
+      name: '全屏广告-超话头衔收集瓶弹窗',
+      desc: '点击×关闭超话头衔收集瓶推广弹窗',
+      rules: [
+        {
+          activityIds: '.page.ProfileInfoActivity',
+          matches:
+            '[vid="pd_mullottie_content"] > @[clickable=true][childCount=1][width<120 && height<120]',
+          snapshotUrls: 'https://i.gkd.li/i/35876279',
+        },
+      ],
+    },
   ],
 });
