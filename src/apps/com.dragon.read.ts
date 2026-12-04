@@ -174,7 +174,7 @@ export default defineGkdApp({
           name: '金币奖励弹窗',
           activityIds: '.pages.main.MainFragmentActivity',
           matches:
-            '@[desc="close button"][clickable=true][visibleToUser=true] - [childCount=6]',
+            '@ImageView[desc*="close"] <n View < View <2 View < ComposeView < [id="android:id/content"]',
           snapshotUrls: 'https://i.gkd.li/i/35824585',
         },
       ],
