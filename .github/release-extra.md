@@ -2,7 +2,7 @@
 
 复制下方链接到 GKD 订阅的右下角 **+** 号那里导入，即可使用。
 
-- CloudFlare源 (国内可用)
+- CloudFlare源 (国内大部分地区可用)
 
   ```txt
   https://gkd-subscription-667.pages.dev/gkd.json5
