@@ -25,9 +25,11 @@ export default defineGkdApp({
         },
         {
           key: 1,
-          matches:
-            '@[clickable=true] > [text*="跳过"][text.length<10][width<500 && height<300]',
-          snapshotUrls: 'https://i.gkd.li/i/35784484',
+          matches: '[vid="sdm_myoffer_splash_skip_area"][clickable=true]',
+          snapshotUrls: [
+            'https://i.gkd.li/i/35784484',
+            'https://i.gkd.li/i/35847204', // text*="跳过" 不支持快查
+          ],
         },
         {
           key: 2,
