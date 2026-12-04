@@ -20,13 +20,13 @@
 
 复制以下任一链接到 GKD 订阅的右下角 **+** 号那里导入，即可使用
 
-- CloudFlare源 (国内可用)
+- CloudFlare源 (国内大部分地区可用)
 
   ```txt
   https://gkd-subscription-667.pages.dev/gkd.json5
   ```
 
-- GitHub源 (国内需要魔法)
+- GitHub源 (国内需要挂梯子)
 
   ```txt
   https://raw.githubusercontent.com/Lin-arm/GKD_subscription/main/dist/gkd.json5
@@ -35,7 +35,7 @@
 <details>
 <summary>点击展开备用源</summary>
 
-- Xget源 (国内可用)
+- Xget源 (国内大部分地区可用)
 
   ```txt
   https://xget.xi-xu.me/gh/Lin-arm/GKD_subscription/raw/main/dist/gkd.json5
@@ -59,7 +59,7 @@
 
 - **致力于编写效率最高、误触最低、覆盖最全面的规则**
 
-- **已适配的规则需要等待发布更新才能生效，北京时间每天凌晨2:30后会自动发布更新，如果规则没有改动则不会发布更新，在 `GKD订阅界面` 下拉就能检测是否有更新 -> [点击查看更新日志](https://github.com/Lin-arm/GKD_subscription/releases)**
+- **已适配的规则需等待订阅更新后生效，每日北京时间 02:30 后由 GitHub Actions 排队检查并发布更新（实际发布时间不固定），无规则变更则不会发布新版本；在 `GKD订阅界面` 下拉刷新即可检查更新 -> [点击查看更新日志](https://github.com/Lin-arm/GKD_subscription/releases)**
 
 - **仅启用 `开屏广告` 一类规则，其它所有规则均需用户手动打开，规则类别里可以批量开启某一类规则，建议按需开启规则，不要无脑开启规则，开启过多规则可能造成规则阻塞从而导致规则触发缓慢甚至不触发，并且规则开启越多耗电也越多 -> [点击查看耗电说明](https://gkd.li/guide/faq#power)**
 
@@ -76,6 +76,8 @@
 - 使用 [GKD网页审查工具增强脚本](https://github.com/adproqwq/MakeGKDInspectBetter) 可以高度自定义从网页复制出来的规则，提高规则编写效率
 
 - 安装 VS Code 插件 [GKD Toolkit](https://github.com/tianfangyetan1/vscode-gkd-toolkit) ，可以更方便的一次性打开多个快照
+
+- 不用学语法，在手机上拖动放大镜就能写 GKD 跳广告规则的 [GKD Rule Studio](https://github.com/jjjj31/gkd-rule-studio)
 
 - 使用 [GKD订阅模板](https://github.com/gkd-kit/subscription-template) 快速构建自己的订阅
 

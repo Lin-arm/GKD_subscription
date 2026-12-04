@@ -24,7 +24,7 @@ export default defineGkdApp({
     {
       key: 2,
       name: '全屏广告-弹窗广告',
-      desc: '点击关闭',
+      desc: '点击[x]掉',
       rules: [
         {
           key: 0,
@@ -32,36 +32,20 @@ export default defineGkdApp({
           matchTime: 10000,
           actionMaximum: 1,
           resetMatch: 'app',
-          activityIds:
+          activityIds: [
             'ctrip.android.publicproduct.home.view.CtripHomeActivity',
-          matches:
-            '@ImageView[clickable=true] < RelativeLayout + RelativeLayout >5 [desc^="广告"] + [text="立即领取"]',
-          exampleUrls: 'https://e.gkd.li/00628604-fab9-432c-a70b-343c8c889c23',
-          snapshotUrls: 'https://i.gkd.li/i/16357287',
-        },
-        {
-          key: 1,
-          fastQuery: true,
-          matchTime: 10000,
-          actionMaximum: 1,
-          activityIds: 'ctrip.business.planthome.CtripPlantHomeActivity',
-          matches:
-            '@ImageView[clickable=true][childCount=0][visibleToUser=true] <4 FrameLayout[childCount=4] < FrameLayout < FrameLayout < [id="android:id/content"]',
-          exampleUrls: 'https://e.gkd.li/cdc28230-6ea7-4cf7-bef4-a31f7e36eed1',
-          snapshotUrls: 'https://i.gkd.li/i/19050401',
-        },
-        {
-          key: 2,
-          fastQuery: true,
-          matchTime: 10000,
-          actionMaximum: 1,
-          resetMatch: 'app',
-          activityIds:
+            'ctrip.business.planthome.CtripPlantHomeActivity',
             'ctrip.android.publicproduct.home.business.activity.CtripHomeActivity',
+          ],
           matches:
-            '@ImageView[childCount=0][clickable=true][visibleToUser=true][width<120 && height<120] < RelativeLayout[childCount=1] < RelativeLayout[childCount=2] < [id="android:id/content"]',
-          exampleUrls: 'https://e.gkd.li/065da3a4-b746-4ec7-a681-a6fd687c5f70',
-          snapshotUrls: 'https://i.gkd.li/i/20921664',
+            '@ImageView[clickable=true][vid="a"][width<111 && height<111] <<(10-n) [id="android:id/content"]',
+          snapshotUrls: [
+            'https://i.gkd.li/i/16357287',
+            'https://i.gkd.li/i/19050401',
+            'https://i.gkd.li/i/20921664',
+            'https://i.gkd.li/i/35824584',
+          ],
+          exampleUrls: 'https://e.gkd.li/4c48c69c-9f46-4349-b230-9ab6f143ffae',
         },
       ],
     },

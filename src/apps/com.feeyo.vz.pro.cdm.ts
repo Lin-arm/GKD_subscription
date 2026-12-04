@@ -9,7 +9,7 @@ export default defineGkdApp({
       name: '开屏广告',
       fastQuery: true,
       matchTime: 10000,
-      actionMaximum: 1,
+      actionMaximum: 3, // 可能没点上
       actionMaximumKey: 0,
       resetMatch: 'app',
       priorityTime: 10000,
@@ -18,6 +18,7 @@ export default defineGkdApp({
           key: 0,
           matches:
             '[text*="跳过"][text.length<10][width<500 && height<300][visibleToUser=true]',
+          snapshotUrls: 'https://i.gkd.li/i/35818023',
         },
         {
           key: 1,

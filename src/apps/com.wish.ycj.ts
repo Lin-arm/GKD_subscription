@@ -25,24 +25,32 @@ export default defineGkdApp({
         },
         {
           key: 1,
-          matches:
-            '@[clickable=true] > [text*="跳过"][text.length<10][width<500 && height<300]',
-          snapshotUrls: 'https://i.gkd.li/i/35784484',
+          matches: '[vid="sdm_myoffer_splash_skip_area"][clickable=true]',
+          snapshotUrls: [
+            'https://i.gkd.li/i/35784484',
+            'https://i.gkd.li/i/35847204', // text*="跳过" 不支持快查
+          ],
         },
         {
           key: 2,
+          matches:
+            '@View[text=null][clickable=true][childCount=0][visibleToUser=true][width<200 && height<200] -(1,2) FrameLayout[text=null][desc=null][(childCount=1 && parent.childCount>2 && parent.getChild(parent.childCount.minus(1)).name$="TextView") || (childCount=3 && getChild(2).name$="TextView")] >(n+6) [text*="第三方应用" || text*="扭动手机" || text*="点击或上滑" || text*="省钱好物" || text*="扭一扭" || text*="落地页" || text*="三方APP"][visibleToUser=true]',
+          snapshotUrls: 'https://i.gkd.li/i/35850701',
+        },
+        {
+          key: 3,
           matches:
             '@ImageView[visibleToUser=true] < [childCount=1][width<200 && height<200] < ViewGroup[width>=720] <n ViewGroup[id=null][text=null][desc.length=6][childCount>3][parent.desc="virtualNode"] >(3,4) [text*="第三方应用" || text*="扭动手机" || text*="点击或上滑" || text*="省钱好物" || text*="扭一扭" || text="向上滑动" || text="广告"][visibleToUser=true]',
           snapshotUrls: 'https://i.gkd.li/i/35778200',
         },
         {
-          key: 3,
+          key: 4,
           matches:
             '@TextView[text="跳过"] < View <3 View < WebView < WebView < [vid="ptgAdvertLayout"]',
           snapshotUrls: 'https://i.gkd.li/i/35778201',
         },
         {
-          key: 4,
+          key: 5,
           position: {
             left: 'width * -3.068',
             top: 'height * 0.4492',
