@@ -28,7 +28,7 @@
     {
       "id": "8995eaa8-4a37-4f91-9b4c-f65de29d3775",
       "name": "全局开屏4️⃣-字节1",
-      "selector": "@View[text=null][clickable=true][childCount=0][visibleToUser=true][width<200 && height<200] -(1,2) FrameLayout[text=null][desc=null][(childCount=1 && parent.childCount>2 && parent.getChild(parent.childCount.minus(1)).name$=\"TextView\") || (childCount=3 && getChild(2).name$=\"TextView\")] >(n+6) [text*=\"第三方应用\" || text*=\"扭动手机\" || text*=\"点击或上滑\" || text*=\"省钱好物\" || text*=\"扭一扭\"][visibleToUser=true]",
+      "selector": "@View[text=null][clickable=true][childCount=0][visibleToUser=true][width<200 && height<200] -(1,2) FrameLayout[text=null][desc=null][(childCount=1 && parent.childCount>2 && parent.getChild(parent.childCount.minus(1)).name$=\"TextView\") || (childCount=3 && getChild(2).name$=\"TextView\")] >(n+6) [text*=\"第三方应用\" || text*=\"扭动手机\" || text*=\"点击或上滑\" || text*=\"省钱好物\" || text*=\"扭一扭\" || text*=\"落地页\" || text*=\"三方APP\"][visibleToUser=true]",
       "description": "字节(穿山甲)SDK",
       "tags": ["667"],
       "scope": "global"
