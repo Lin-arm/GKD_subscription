@@ -66,5 +66,18 @@ export default defineGkdApp({
         },
       ],
     },
+    {
+      key: 3,
+      name: '青少年模式-未成年人模式提醒',
+      desc: '点击[不再提醒]',
+      activityIds: 'com.cece.app.MainActivity',
+      rules: [
+        {
+          matches:
+            '@[desc="不再提醒"][clickable=true] -n ImageView < [desc^="未成年人模式"][visibleToUser=true] < View[index=parent.childCount.minus(1)] <n * <<(6-n) [id="android:id/content"]',
+          snapshotUrls: 'https://i.gkd.li/i/35824588',
+        },
+      ],
+    },
   ],
 });
