@@ -31,13 +31,14 @@ export default defineGkdApp({
         {
           key: 2,
           excludeMatches:
-            '[text="去绑定邮箱" || text="历史"][visibleToUser=true]',
+            '[text="去绑定邮箱" || text="历史" || text="去设置密码"][visibleToUser=true]',
           matches:
             '[text*="跳过"][text.length<10][width<500 && height<300][visibleToUser=true]',
           snapshotUrls: 'https://i.gkd.li/i/17687115',
           excludeSnapshotUrls: [
             'https://i.gkd.li/i/23283375',
             'https://i.gkd.li/i/29175754', //搜索历史
+            'https://i.gkd.li/i/35914412', //去设置密码
           ],
         },
         {
