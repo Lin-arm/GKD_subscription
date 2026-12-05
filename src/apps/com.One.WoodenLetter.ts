@@ -20,7 +20,7 @@ export default defineGkdApp({
     {
       key: 2,
       name: '评价提示',
-      desc: '①勾选[不再显示] ②点击x掉',
+      desc: '①勾选[不再显示] ②点击[x掉/已阅]',
       fastQuery: true,
       actionMaximum: 1,
       resetMatch: 'app',
@@ -35,10 +35,18 @@ export default defineGkdApp({
         {
           key: 1,
           name: '②点击x掉',
-          matches: ['[text*="好评"]', '[vid="dialog_close_view"]'],
+          matches: [
+            '[text*="好评"]',
+            '[vid="dialog_close_view" || text="已阅"]',
+          ],
           snapshotUrls: [
             'https://i.gkd.li/i/28805036',
             'https://i.gkd.li/i/29465828', // 已勾选 [checked=true]
+            'https://i.gkd.li/i/35913833', // [text="已阅"]
+          ],
+          exampleUrls: [
+            'https://e.gkd.li/e3cf61b3-bae7-44d2-9845-8c348eab9885',
+            'https://e.gkd.li/9fc3feab-1a6f-4bdb-a984-0577b240ac02',
           ],
         },
       ],
