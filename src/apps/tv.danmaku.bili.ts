@@ -822,15 +822,25 @@ export default defineGkdApp({
       key: 26,
       name: '功能类-折叠评论自动展开',
       desc: '字数太多的评论自动点击展开',
+      fastQuery: true,
+      activityIds: 'com.bilibili.ship.theseus.detail.UnitedBizDetailsActivity',
       rules: [
         {
-          fastQuery: true,
+          key: 0,
+          name: '有节点',
+          matches:
+            '@Button[index=parent.childCount.minus(1)][clickable=true][desc*="展开"] <n View[desc!=null] <n View[childCount>5] <n * <<3 ComposeView < [vid="comment_container"]',
+          snapshotUrls: 'https://i.gkd.li/i/35903016',
+          exampleUrls: 'https://e.gkd.li/f3415817-7785-4f2f-a8c6-d3acf72cad47',
+        },
+        {
+          key: 1,
+          name: '坐标偏移',
+          actionCdKey: 0, //共享&优先key0冷却状态
           position: {
             left: 'width * 0.1',
             bottom: 'height * 0.1',
           },
-          activityIds:
-            'com.bilibili.ship.theseus.detail.UnitedBizDetailsActivity',
           matches:
             '[vid="comment_message"][text$="展开"][clickable=true][visibleToUser=true]',
           snapshotUrls: 'https://i.gkd.li/i/25314489',
