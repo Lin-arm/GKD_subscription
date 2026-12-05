@@ -135,7 +135,7 @@ export default defineGkdApp({
             '.search.activity.SearchResultActivity',
           ],
           matches: [
-            'TextView[text$="提醒" || text$="通知"][text.length>5][visibleToUser=true]',
+            'TextView[text*="提醒" || text*="通知"][text.length>5][visibleToUser=true]',
             '[text="以后再说" || text="暂不开启" || text="禁止" || text="取消" || text="保持现状"][clickable=true]',
           ],
           snapshotUrls: [
@@ -148,6 +148,7 @@ export default defineGkdApp({
             'https://i.gkd.li/i/18417891', // 朋友消息通知
             'https://i.gkd.li/i/29828761', // 保持现状
             'https://i.gkd.li/i/35824583', // 搜索结果页
+            'https://i.gkd.li/i/35880868', // 开启通知不错过朋友消息
           ],
         },
       ],
