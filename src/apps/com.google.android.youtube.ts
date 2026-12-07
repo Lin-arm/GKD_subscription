@@ -181,15 +181,23 @@ export default defineGkdApp({
     {
       key: 8,
       name: '局部广告',
+      fastQuery: true,
+      activityIds:
+        'com.google.android.apps.youtube.app.watchwhile.MainActivity',
       rules: [
         {
-          fastQuery: true,
-          activityIds:
-            'com.google.android.apps.youtube.app.watchwhile.MainActivity',
+          key: 0,
           matches:
             '@ImageView[clickable=true][index=parent.childCount.minus(1)] - [desc="更多选项"] < ViewGroup[childCount=2] < * < [vid="panel_header"]',
           snapshotUrls: 'https://i.gkd.li/i/23787178',
           excludeSnapshotUrls: 'https://i.gkd.li/i/25461943', // 误触(已修复)
+        },
+        {
+          key: 1,
+          matches:
+            '@ViewGroup[desc="Close"] <n ViewGroup < ViewGroup <2 [vid="results"]',
+          snapshotUrls: 'https://i.gkd.li/i/35990401',
+          exampleUrls: 'https://e.gkd.li/46fb2beb-5c07-416a-b83c-2a28c4d12cbb',
         },
       ],
     },
