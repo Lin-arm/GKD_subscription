@@ -89,9 +89,16 @@ export default defineGkdApp({
       rules: [
         {
           key: 0,
+          activityIds: '.MainFrameActivity',
+          matches:
+            '[text*="通知权限"] +n [visibleToUser=true] > [text="取消"][clickable=true]',
+          snapshotUrls: 'https://i.gkd.li/i/35910443',
+        },
+        {
+          key: 1,
           activityIds: [
             '.MainFrameActivity',
-            'com.jd.lib.message.messagecenter',
+            'com.jd.lib.message.messagecenter', //通配
           ],
           matches:
             '@ImageView[index=parent.childCount.minus(1)][clickable=true][visibleToUser=true] -n [text="开启消息通知"]',
@@ -103,7 +110,7 @@ export default defineGkdApp({
           ],
         },
         {
-          key: 1,
+          key: 2,
           activityIds: 'com.jd.lib.message.messagecenter',
           matches: '@[clickable=true] + [text^="打开系统通知"]',
           snapshotUrls: 'https://i.gkd.li/i/12839865',
