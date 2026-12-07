@@ -40,8 +40,9 @@ export default defineGkdApp({
         {
           fastQuery: true,
           activityIds: '.MainActivity',
-          matches: '@[clickable=true] >2 TextView[text=""]',
+          matches: '@[clickable=true][top>1000] >2 TextView[text=""]',
           snapshotUrls: 'https://i.gkd.li/i/28312474',
+          excludeSnapshotUrls: 'https://i.gkd.li/i/35992994', //用 top>1000 排除误触
         },
       ],
     },
