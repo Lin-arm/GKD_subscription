@@ -73,6 +73,12 @@ export default defineGkdApp({
           matches: '[vid="beizi_interstitial_ad_close_container_rl"]',
           snapshotUrls: 'https://i.gkd.li/i/32038130',
         },
+        {
+          key: 14,
+          activityIds: 'com.meishu.sdk.activity.SdkInterstitialActivity',
+          matches: '[vid="ms_activity_sdk_interstitial_cacel"]',
+          snapshotUrls: 'https://i.gkd.li/i/35992168', //美数sdk
+        },
       ],
     },
 
