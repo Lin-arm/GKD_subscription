@@ -601,7 +601,7 @@ export default defineGkdApp({
             '.component.shortvideo.impl.ShortSeriesActivity', //D
           ],
           matches: [
-            '[id="android:id/content"][height>prev.height.plus(100)] >n [id="android:id/content"][height>500]', //出现评论区的可快查特征, 防阻塞同界面的其他规则
+            '[id="android:id/content"][height>prev.height.plus(100)] >n [id="android:id/content"][height>500] >n [visibleToUser=true][text^="展开"]', //出现评论区且存在可见的[展开]目标; 无目标时不触发, 防阻塞同界面的其他规则
             '(@[clickable=true] > [visibleToUser=true][text^="展开"][text$="回复" || text$="更多"]) || ([clickable=true][text="展开"])', //无快查
           ],
           snapshotUrls: [
