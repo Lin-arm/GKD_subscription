@@ -615,6 +615,7 @@ export default defineGkdApp({
           excludeSnapshotUrls: [
             'https://i.gkd.li/i/35165101', //A 阅读界面,未出现评论区
             'https://i.gkd.li/i/35173220', //B 短剧界面,未出现评论区
+            'https://i.gkd.li/i/36023143', //C 短剧界面，评论区没有可点击目标
           ],
           exampleUrls: [
             'https://e.gkd.li/e0c12712-4b1e-4b75-a9ec-d1a8042156f6',
