@@ -602,7 +602,7 @@ export default defineGkdApp({
           ],
           matches: [
             '[id="android:id/content"][height>prev.height.plus(100)] >n [id="android:id/content"][height>500]', //出现评论区的可快查特征, 防阻塞同界面的其他规则
-            '(@[clickable=true] > [visibleToUser=true][text^="展开"][text$="回复" || text$="更多"]) || ([clickable=true][text="展开"])', //无快查
+            '(@[clickable=true] > [visibleToUser=true][text^="展开"][text$="回复" || text$="更多"]) || ([clickable=true][text="展开"][visibleToUser=true])', //无快查
           ],
           snapshotUrls: [
             'https://i.gkd.li/i/35147917', //A 展开...条回复
