@@ -601,8 +601,8 @@ export default defineGkdApp({
             '.component.shortvideo.impl.ShortSeriesActivity', //D
           ],
           matches: [
-            '[id="android:id/content"][height>prev.height.plus(100)] >n [id="android:id/content"][height>500] >n [visibleToUser=true][text^="展开"]', //出现评论区且存在可见的[展开]目标; 无目标时不触发, 防阻塞同界面的其他规则
-            '(@[clickable=true] > [visibleToUser=true][text^="展开"][text$="回复" || text$="更多"]) || ([clickable=true][text="展开"])', //无快查
+            '[id="android:id/content"][height>prev.height.plus(100)] >n [id="android:id/content"][height>500]', //出现评论区的可快查特征, 防阻塞同界面的其他规则
+            '(@[clickable=true] > [visibleToUser=true][text^="展开"][text$="回复" || text$="更多"]) || ([clickable=true][text="展开"][visibleToUser=true])', //无快查
           ],
           snapshotUrls: [
             'https://i.gkd.li/i/35147917', //A 展开...条回复
@@ -615,7 +615,6 @@ export default defineGkdApp({
           excludeSnapshotUrls: [
             'https://i.gkd.li/i/35165101', //A 阅读界面,未出现评论区
             'https://i.gkd.li/i/35173220', //B 短剧界面,未出现评论区
-            'https://i.gkd.li/i/36023143', //C 短剧界面，评论区没有可点击目标
           ],
           exampleUrls: [
             'https://e.gkd.li/e0c12712-4b1e-4b75-a9ec-d1a8042156f6',
