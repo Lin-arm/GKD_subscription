@@ -438,14 +438,22 @@ export default defineGkdApp({
     {
       key: 11,
       name: '功能类-网页版文件传输助手扫码自动授权',
-      fastQuery: true,
-      matchTime: 10000,
-      actionMaximum: 1,
+      desc: '点击[打开]',
       rules: [
         {
-          activityIds: '.ui.LauncherUI',
+          fastQuery: true,
+          matchTime: 10000,
+          actionMaximum: 1,
+          activityIds: [
+            '.ui.LauncherUI',
+            '.plugin.webwx.ui.ExtDeviceWXLoginUI',
+          ],
           matches: '[text="打开网页版文件传输助手"] + * > Button[text="打开"]',
-          snapshotUrls: 'https://i.gkd.li/i/12793745',
+          snapshotUrls: [
+            'https://i.gkd.li/i/12793745',
+            'https://i.gkd.li/i/36177050',
+          ],
+          exampleUrls: 'https://e.gkd.li/7396ef17-7a30-4291-bdf8-e4116e2cc81f',
         },
       ],
     },
