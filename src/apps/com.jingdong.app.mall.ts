@@ -52,7 +52,6 @@ export default defineGkdApp({
       rules: [
         {
           key: 0,
-          matchRoot: true,
           activityIds: [
             '.MainFrameActivity',
             'com.jd.lib.ttt.page.TTTMultiPageActivity',
