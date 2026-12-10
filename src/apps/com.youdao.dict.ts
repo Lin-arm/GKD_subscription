@@ -167,15 +167,16 @@ export default defineGkdApp({
     },
     {
       key: 7,
-      name: '功能类-点击显示释义',
-      activityIds: '_flutter_android_bridge.WordBookFlutterActivity',
+      name: '功能类-点击[显示释义]',
       rules: [
         {
+          activityIds: '_flutter_android_bridge.WordBookFlutterActivity',
           matches: '[desc="点击显示释义"] > View[index=3][visibleToUser=true]',
           snapshotUrls: [
             'https://i.gkd.li/i/14292588', // 点击显示释义前
             'https://i.gkd.li/i/14292587', // 点击显示释义后
           ],
+          exampleUrls: 'https://e.gkd.li/39be7780-5083-4104-ba0f-486348074137',
         },
       ],
     },
@@ -256,6 +257,20 @@ export default defineGkdApp({
           exampleUrls:
             'https://m.gkd.li/57941037/f665b390-2ef6-47be-8246-99632b24c5de',
           snapshotUrls: 'https://i.gkd.li/i/14586448',
+        },
+      ],
+    },
+    {
+      key: 11,
+      name: '功能类-自动[展开释义]',
+      desc: '点击[展开释义]',
+      rules: [
+        {
+          fastQuery: true,
+          activityIds: '.activity.DictQueryActivity',
+          matches: '[text="展开释义"][clickable=true]',
+          snapshotUrls: 'https://i.gkd.li/i/36176620',
+          exampleUrls: 'https://e.gkd.li/48d37ff0-c87d-4ec6-8334-6c017b6cb259',
         },
       ],
     },
