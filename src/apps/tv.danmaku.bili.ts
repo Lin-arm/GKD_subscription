@@ -1011,5 +1011,24 @@ export default defineGkdApp({
         },
       ],
     },
+    {
+      key: 36,
+      name: '局部广告-视频页直播预约横幅',
+      desc: '关闭视频页中的直播预约横幅',
+      rules: [
+        {
+          fastQuery: true,
+          activityIds:
+            'com.bilibili.ship.theseus.detail.UnitedBizDetailsActivity',
+          matches:
+            '[text*="直播"] +n [text="立即预约"] +n [vid="close"][clickable=true]',
+          snapshotUrls: [
+            'https://i.gkd.li/i/36207930',
+            'https://i.gkd.li/i/36207988',
+          ],
+          exampleUrls: 'https://e.gkd.li/66b0381d-5735-47c7-a852-fbd0abe254b2',
+        },
+      ],
+    },
   ],
 });
