@@ -7,6 +7,7 @@ export default defineGkdApp({
     {
       key: 1,
       name: '权限提示-通知权限',
+      desc: '点击[下次再说]',
       matchTime: 10000,
       actionMaximum: 1,
       resetMatch: 'app',
@@ -16,9 +17,8 @@ export default defineGkdApp({
           activityIds:
             'com.eastmoney.android.module.launcher.internal.home.HomeActivity',
           matches: [
-            '[vid="alertTitle"][text="通知提醒"]',
-            '[id="android:id/message"][text*="发送通知"]',
-            '[id="android:id/button2"][text="下次再说"][visibleToUser=true]',
+            '[text*="通知" || text*="消息"][visibleToUser=true]',
+            '[text="下次再说"][clickable=true]',
           ],
           snapshotUrls: 'https://i.gkd.li/i/36206171',
         },
