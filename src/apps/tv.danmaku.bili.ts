@@ -966,6 +966,23 @@ export default defineGkdApp({
       ],
     },
     {
+      key: 36,
+      name: '局部广告-视频页直播预约横幅',
+      desc: '关闭视频页中的直播预约横幅',
+      fastQuery: true,
+      activityIds: 'com.bilibili.ship.theseus.detail.UnitedBizDetailsActivity',
+      rules: [
+        {
+          matches:
+            '@[vid="close"][desc="关闭按钮"][clickable=true][visibleToUser=true]',
+          snapshotUrls: [
+            'https://i.gkd.li/i/36207930',
+            'https://i.gkd.li/i/36207988',
+          ],
+        },
+      ],
+    },
+    {
       key: 33,
       name: '其他-完善信息弹窗',
       desc: '按[返回键]',
