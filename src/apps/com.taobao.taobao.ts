@@ -91,6 +91,7 @@ export default defineGkdApp({
             'com.taobao.search.uniform.SearchActivity',
             'com.taobao.android.detail.alittdetail.TTDetailActivity',
             'com.taobao.tao.TBMainActivity',
+            'com.taobao.tao.welcome.Welcome',
           ],
           matches:
             '@[name$=".TextView" || name$=".Image"][clickable=true][childCount=0][width<150 && height<150][index=parent.childCount.minus(1)] <n View >(1,2,3) [id=null][text$="用" || text$="收下" || text*="立减"] <<n WebView[vid="poplayer_inner_view"]',
@@ -101,6 +102,7 @@ export default defineGkdApp({
             'https://i.gkd.li/i/24982514',
             'https://i.gkd.li/i/26044614',
             'https://i.gkd.li/i/28312957',
+            'https://i.gkd.li/i/36253628',
           ],
         },
         {
