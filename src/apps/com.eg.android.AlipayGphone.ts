@@ -847,5 +847,32 @@ export default defineGkdApp({
         },
       ],
     },
+    {
+      key: 36,
+      name: '全屏广告-学生模式体验提示',
+      desc: '①点击[暂不体验] ②点击[我知道了]',
+      fastQuery: true,
+      matchRoot: true,
+      activityIds: 'com.alipay.mobile.nebulax.xriver.activity.XRiverActivity',
+      excludeActivityIds:
+        'com.alipay.mobile.nebulax.xriver.activity.XRiverActivity$',
+      rules: [
+        {
+          key: 0,
+          name: '①暂不体验',
+          matches:
+            '[visibleToUser=true][text*="学生模式"] <<n [id="android:id/content"] >n @[text="暂不体验"][id$="textView_rightButton1"][clickable=true][visibleToUser=true]',
+          snapshotUrls: 'https://i.gkd.li/i/36253629',
+        },
+        {
+          key: 1,
+          preKeys: [0],
+          name: '②我知道了',
+          matches:
+            '@TextView[childCount=0][text="我知道了"][visibleToUser=true] <n View < [childCount=1][id="app"] <<n [id="com.alipay.multiplatform.phone.xriver_integration:id/h5_pc_container"]',
+          snapshotUrls: 'https://i.gkd.li/i/36253630',
+        },
+      ],
+    },
   ],
 });
