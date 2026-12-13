@@ -8,13 +8,13 @@ export default defineGkdApp({
       key: 1,
       name: '全屏广告-弹窗广告',
       desc: '点击关闭',
-      matchTime: 10000,
-      actionMaximum: 1,
-      resetMatch: 'app',
       rules: [
         {
           key: 0,
           fastQuery: true,
+          matchTime: 10000,
+          actionMaximum: 1,
+          resetMatch: 'app',
           activityIds: [
             'com.xiaomi.shop2.activity.MainActivity',
             '.plugin.homepage.utils.AdDialog',
@@ -29,10 +29,21 @@ export default defineGkdApp({
         {
           key: 1,
           fastQuery: true,
+          matchTime: 10000,
+          actionMaximum: 1,
+          resetMatch: 'app',
           activityIds: 'com.xiaomi.shop2.activity.MainActivity',
           matches:
             '@ImageView[clickable=true][childCount=0][visibleToUser=true] <2 FrameLayout[childCount=2] < [id="android:id/content"]',
           snapshotUrls: 'https://i.gkd.li/i/22550140',
+        },
+        {
+          key: 2,
+          fastQuery: true,
+          activityIds: 'com.xiaomi.miot.store.mirn.RNMainActivity',
+          matches:
+            '@ImageView[childCount=0][visibleToUser=true] - ViewGroup > [text="恭喜您获得"]',
+          snapshotUrls: 'https://i.gkd.li/i/36286431',
         },
       ],
     },
