@@ -877,5 +877,29 @@ export default defineGkdApp({
         },
       ],
     },
+    {
+      key: 41,
+      name: '功能类-短剧上滑继续观看',
+      desc: '短剧界面底部出现[上滑继续观看短剧]时, 倒计时结束后自动上滑切换下一集',
+      activityIds: '.playlet.videodetail.PlayletVideoPlayActivity',
+      rules: [
+        {
+          matches: '[text="上滑继续观看短剧"][visibleToUser=true]',
+          swipeArg: {
+            start: {
+              x: 'screenWidth/2',
+              y: 'screenHeight * 0.7',
+            },
+            end: {
+              x: 'screenWidth/2',
+              y: 'screenHeight * 0.3',
+            },
+            duration: 200,
+          },
+          actionCd: 6000,
+          resetMatch: 'match',
+        },
+      ],
+    },
   ],
 });
