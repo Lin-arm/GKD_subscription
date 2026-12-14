@@ -106,5 +106,18 @@ export default defineGkdApp({
         },
       ],
     },
+    {
+      key: 3,
+      name: '功能类-评论区自动展开更多回复',
+      rules: [
+        {
+          fastQuery: true,
+          activityIds: '.activity.recipe.RecipeDetailActivity',
+          matches: '[vid="expand_more_comment"][clickable=true]',
+          snapshotUrls: 'https://i.gkd.li/i/36310418',
+          exampleUrls: 'https://e.gkd.li/b6641583-ab59-42e0-abef-cadb21aad0e6',
+        },
+      ],
+    },
   ],
 });
