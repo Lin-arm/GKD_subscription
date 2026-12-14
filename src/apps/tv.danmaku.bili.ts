@@ -357,7 +357,7 @@ export default defineGkdApp({
           ],
         },
         {
-          key: 4,
+          key: 3,
           activityIds: [
             '.MainActivityV2',
             'com.bilibili.vip.web.VipWebActivity',
@@ -371,6 +371,13 @@ export default defineGkdApp({
           ],
           excludeSnapshotUrls: 'https://i.gkd.li/i/34777480', //已折叠, [vid="vip_panel"][height=243]
           exampleUrls: 'https://e.gkd.li/41a7f3ae-c01d-4f1e-a90a-5fefa4606393',
+        },
+        {
+          key: 4,
+          activityIds: 'com.bilibili.vip.web.VipWebActivity',
+          matches:
+            '@Button[desc="收起收银台"] -2 [index=0][text*="套餐"] < View < AlertDialog < View <5 View < WebView < WebView < [vid="webview"]',
+          snapshotUrls: 'https://i.gkd.li/i/36318508',
         },
         {
           key: 5,
