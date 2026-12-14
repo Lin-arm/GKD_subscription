@@ -26,12 +26,16 @@ export default defineGkdApp({
         {
           key: 2,
           fastQuery: true,
-          activityIds: 'com.zm.wfsdk.core.activity.WfInterstitialActivity',
+          activityIds: [
+            'com.zm.wfsdk.core.activity.WfInterstitialActivity',
+            'com.zm.adxsdk.core.activity.WfTranslucentNoTitleActivity',
+          ],
           matches:
-            '@[vid="wf_interstitial_close_iv"] < * >5 [vid="wf_interstitial_action_tv"]',
+            '@[clickable=true][id*="close"] + [visibleToUser=true] >4 [text="摇动或点击图片" || text*="第三方应用"]',
           snapshotUrls: [
             'https://i.gkd.li/i/14927523',
             'https://i.gkd.li/i/15320417',
+            'https://i.gkd.li/i/36320353',
           ],
         },
         {
