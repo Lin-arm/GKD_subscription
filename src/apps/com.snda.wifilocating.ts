@@ -74,27 +74,39 @@ export default defineGkdApp({
     },
     {
       key: 4,
-      name: '局部广告-连接WiFi界面右侧悬浮广告',
+      name: '局部广告-右侧悬浮广告',
       rules: [
         {
           key: 0,
           fastQuery: true,
-          activityIds: 'com.wifitutu.ui.main.MainActivity',
+          activityIds: [
+            'com.wifitutu.ui.main.MainActivity',
+            'com.wifitutu.ui.main.HomeMainActivity',
+          ],
           matches: '[vid="img_close"]',
-          snapshotUrls: 'https://i.gkd.li/i/15284722',
+          snapshotUrls: [
+            'https://i.gkd.li/i/15284722',
+            'https://i.gkd.li/i/36319636',
+          ],
         },
       ],
     },
     {
       key: 5,
-      name: '局部广告-[我的]界面广告卡片',
+      name: '局部广告',
       rules: [
         {
           key: 0,
           fastQuery: true,
-          activityIds: 'com.wifitutu.ui.main.MainActivity',
+          activityIds: [
+            'com.wifitutu.ui.main.MainActivity',
+            'com.wifitutu.ui.main.HomeMainActivity',
+          ],
           matches: '[vid="native_express_ad_close"]',
-          snapshotUrls: 'https://i.gkd.li/i/15284730',
+          snapshotUrls: [
+            'https://i.gkd.li/i/15284730',
+            'https://i.gkd.li/i/36319636',
+          ],
         },
       ],
     },
