@@ -221,6 +221,7 @@ export default defineGkdApp({
     {
       key: 9,
       name: '功能类-多多视频每日自动签到',
+      desc: '①点击[领取今日现金] ②点击[明日再来领]',
       fastQuery: true,
       matchTime: 10000,
       actionMaximum: 1,
@@ -232,7 +233,7 @@ export default defineGkdApp({
       rules: [
         {
           key: 0,
-          name: '①自动签到',
+          name: '①点击[领取今日现金]',
           matches:
             '@[clickable=true] >(1,2) [text="领取今日现金"][visibleToUser=true]',
           snapshotUrls: [
@@ -240,14 +241,19 @@ export default defineGkdApp({
             'https://i.gkd.li/i/13372677',
             'https://i.gkd.li/i/35172532',
           ],
+          exampleUrls: 'https://e.gkd.li/eca9b6c7-2bde-4169-b647-0ec0993b2944',
         },
         {
-          preKeys: [0],
           key: 1,
-          name: '②签到后关闭弹窗',
+          preKeys: [0],
+          name: '②点击[明日再来领]',
           matches:
-            '@[clickable=true] >(1,2) [text="明日继续来领"][visibleToUser=true]',
-          snapshotUrls: 'https://i.gkd.li/i/13205634',
+            '@[clickable=true] >(1,2) [text="明日继续来领" || text^="明日再来领"][visibleToUser=true]',
+          snapshotUrls: [
+            'https://i.gkd.li/i/13205634',
+            'https://i.gkd.li/i/36318862',
+          ],
+          exampleUrls: 'https://e.gkd.li/09494c02-cc8c-469b-83be-35d12fb64d33',
         },
       ],
     },
