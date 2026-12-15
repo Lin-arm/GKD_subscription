@@ -420,5 +420,18 @@ export default defineGkdApp({
         },
       ],
     },
+    {
+      key: 33,
+      name: '全屏广告-优质博主推荐弹窗',
+      desc: '点击×关闭优质博主推荐弹窗',
+      rules: [
+        {
+          activityIds: '.page.recommend.AccountRecommendActivity',
+          matches:
+            '@Button[vid="recommend_close_activity"][clickable=true][width<160 && height<160]',
+          snapshotUrls: 'https://i.gkd.li/i/36386968',
+        },
+      ],
+    },
   ],
 });
