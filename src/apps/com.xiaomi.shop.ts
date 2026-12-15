@@ -45,6 +45,14 @@ export default defineGkdApp({
             '@ImageView[childCount=0][visibleToUser=true] - ViewGroup > [text="恭喜您获得"]',
           snapshotUrls: 'https://i.gkd.li/i/36286431',
         },
+        {
+          key: 3,
+          fastQuery: true,
+          activityIds: 'com.xiaomi.shop2.activity.MainActivity',
+          matches:
+            'ViewGroup[clickable=true][childCount=0] + ViewGroup + ImageView[childCount=0][visibleToUser=true] + @ImageView[childCount=0][visibleToUser=true][width<180 && height<180] <4 ViewGroup[childCount=4] < ViewGroup < FrameLayout < FrameLayout < FrameLayout < [vid="layout_root"]',
+          snapshotUrls: 'https://i.gkd.li/i/36384542',
+        },
       ],
     },
     {
