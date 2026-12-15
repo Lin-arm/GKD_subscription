@@ -221,5 +221,22 @@ export default defineGkdApp({
         },
       ],
     },
+    {
+      key: 9,
+      name: '通知提示-VIVO-关闭超级守护弹窗',
+      desc: '安装完成后弹出窗口(关闭此功能状态下)',
+      rules: [
+        {
+          fastQuery: true,
+          activityIds: '.NewInstallInstalling',
+          matches: [
+            '[vid="iv_super_guard_guide_image"] + [vid="tv_super_guard_guide_title"][visibleToUser=true]', // 定位标题
+            '[vid="vbutton_title"] <<2 @Button[clickable=true][desc!=null] <2 [vid="buttonbarPanel"]', // 点击[取消]
+          ],
+          snapshotUrls: 'https://i.gkd.li/i/36364066',
+          exampleUrls: 'https://e.gkd.li/7a3e26e9-09a1-4237-b987-18e16d46d93a',
+        },
+      ],
+    },
   ],
 });
