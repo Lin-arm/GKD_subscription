@@ -26,12 +26,16 @@ export default defineGkdApp({
         {
           key: 2,
           fastQuery: true,
-          activityIds: 'com.zm.wfsdk.core.activity.WfInterstitialActivity',
+          activityIds: [
+            'com.zm.wfsdk.core.activity.WfInterstitialActivity',
+            'com.zm.adxsdk.core.activity.WfTranslucentNoTitleActivity',
+          ],
           matches:
-            '@[vid="wf_interstitial_close_iv"] < * >5 [vid="wf_interstitial_action_tv"]',
+            '@[clickable=true][id*="close"] + [visibleToUser=true] >4 [text="摇动或点击图片" || text*="第三方应用"]',
           snapshotUrls: [
             'https://i.gkd.li/i/14927523',
             'https://i.gkd.li/i/15320417',
+            'https://i.gkd.li/i/36320353',
           ],
         },
         {
@@ -74,27 +78,39 @@ export default defineGkdApp({
     },
     {
       key: 4,
-      name: '局部广告-连接WiFi界面右侧悬浮广告',
+      name: '局部广告-右侧悬浮广告',
       rules: [
         {
           key: 0,
           fastQuery: true,
-          activityIds: 'com.wifitutu.ui.main.MainActivity',
+          activityIds: [
+            'com.wifitutu.ui.main.MainActivity',
+            'com.wifitutu.ui.main.HomeMainActivity',
+          ],
           matches: '[vid="img_close"]',
-          snapshotUrls: 'https://i.gkd.li/i/15284722',
+          snapshotUrls: [
+            'https://i.gkd.li/i/15284722',
+            'https://i.gkd.li/i/36319636',
+          ],
         },
       ],
     },
     {
       key: 5,
-      name: '局部广告-[我的]界面广告卡片',
+      name: '局部广告',
       rules: [
         {
           key: 0,
           fastQuery: true,
-          activityIds: 'com.wifitutu.ui.main.MainActivity',
+          activityIds: [
+            'com.wifitutu.ui.main.MainActivity',
+            'com.wifitutu.ui.main.HomeMainActivity',
+          ],
           matches: '[vid="native_express_ad_close"]',
-          snapshotUrls: 'https://i.gkd.li/i/15284730',
+          snapshotUrls: [
+            'https://i.gkd.li/i/15284730',
+            'https://i.gkd.li/i/36319636',
+          ],
         },
       ],
     },
