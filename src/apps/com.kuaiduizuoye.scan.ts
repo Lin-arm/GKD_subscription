@@ -12,17 +12,18 @@ export default defineGkdApp({
       activityIds: [
         '.activity.manyquestionsearch.activity.PicManySearchActivity',
         '.picturesearch.pages.whole.PicManySearchNewV3Activity',
+        '.picturesearch.pages.whole.PicManySearchPortraitResultV3Activity',
       ],
       rules: [
         {
           key: 1,
           name: '①点击[关闭]',
-          matches:
-            '[width>700][height<300] >(2,3) [text="关闭"][clickable=true]',
+          matches: '[childCount=2] >(2,3) [text="关闭"][clickable=true]',
           snapshotUrls: [
             'https://i.gkd.li/i/33854308',
             'https://i.gkd.li/i/34192315',
             'https://i.gkd.li/i/35073276',
+            'https://i.gkd.li/i/36416580',
           ],
           exampleUrls: 'https://e.gkd.li/e81f7bbd-a5ce-4b57-b09a-185bd9529c9d',
         },
@@ -31,7 +32,10 @@ export default defineGkdApp({
           preKeys: [1],
           name: '②点击[知道了]',
           matches: '[text="知道了"][clickable=true]',
-          snapshotUrls: 'https://i.gkd.li/i/34192316',
+          snapshotUrls: [
+            'https://i.gkd.li/i/34192316',
+            'https://i.gkd.li/i/36416593',
+          ],
           exampleUrls: 'https://e.gkd.li/fc3499a7-a8a7-4b7d-9f47-71814bf7e811',
         },
       ],
