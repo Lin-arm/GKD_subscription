@@ -65,5 +65,20 @@ export default defineGkdApp({
         },
       ],
     },
+    {
+      key: 4,
+      name: '功能类-确认放弃绑卡支付',
+      desc: '点击[退出]',
+      rules: [
+        {
+          activityIds:
+            'com.android.ttcjpaysdk.thirdparty.front.counter.dypay.activity.DyPayStandardActivity',
+          matches:
+            '[desc="还差一步完成支付"] +n [visibleToUser=true][desc*="退出"]',
+          snapshotUrls: 'https://i.gkd.li/i/36430132',
+          exampleUrls: 'https://e.gkd.li/8d4c3564-2ed2-49d2-b9a8-2d58093e86fa',
+        },
+      ],
+    },
   ],
 });
