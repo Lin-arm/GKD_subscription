@@ -407,5 +407,35 @@ export default defineGkdApp({
         },
       ],
     },
+    {
+      key: 32,
+      name: '全屏广告-超话头衔收集瓶弹窗',
+      desc: '点击×掉',
+      rules: [
+        {
+          fastQuery: true,
+          activityIds: '.page.ProfileInfoActivity',
+          matches:
+            '@[clickable=true][childCount=1][width<120 && height<120] <2 [vid="pd_mullottie_content"]',
+          snapshotUrls: 'https://i.gkd.li/i/35876279',
+          exampleUrls: 'https://e.gkd.li/6b901a1b-9664-46d1-8ba3-02697116cc81',
+        },
+      ],
+    },
+    {
+      key: 33,
+      name: '全屏广告-优质博主推荐弹窗',
+      desc: '点击×掉',
+      rules: [
+        {
+          fastQuery: true,
+          activityIds: '.page.recommend.AccountRecommendActivity',
+          matches:
+            '@Button[vid="recommend_close_activity"][clickable=true][width<160 && height<160]',
+          snapshotUrls: 'https://i.gkd.li/i/36386968',
+          exampleUrls: 'https://e.gkd.li/f1d81d1d-17f6-40b8-8a66-5a78c7872295',
+        },
+      ],
+    },
   ],
 });

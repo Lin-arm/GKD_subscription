@@ -89,6 +89,7 @@ export default defineGkdApp({
         '.tblauncher.MainTabActivity',
         '.pb.pb.main.PbActivity',
         '.forum.ForumActivity',
+        '.LogoActivity',
       ],
       rules: [
         {
@@ -209,7 +210,7 @@ export default defineGkdApp({
           preKeys: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9],
           name: '②点击[不感兴趣]', // 直接结束, 无需第三段
           matches:
-            '@View[clickable=true][visibleToUser=true] - [text^="选择不喜欢"]',
+            '@View[clickable=true][visibleToUser=true] - [text^="选择不喜欢" || text^="对这条内容不太满意"]',
           exampleUrls: [
             'https://e.gkd.li/67a159e7-59ea-45f6-909c-7a681c4d3838',
             'https://e.gkd.li/5f9ebe98-dfd1-41a4-bb93-b1a45aa00549',
@@ -218,6 +219,7 @@ export default defineGkdApp({
             'https://i.gkd.li/i/16595134',
             'https://i.gkd.li/i/16595511',
             'https://i.gkd.li/i/16595113',
+            'https://i.gkd.li/i/36399733',
           ],
         },
         {

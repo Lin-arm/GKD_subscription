@@ -188,5 +188,20 @@ export default defineGkdApp({
         },
       ],
     },
+    {
+      key: 17,
+      name: '功能类-自动[展开]更新内容',
+      desc: '应用升级页面, 点击[展开]',
+      rules: [
+        {
+          fastQuery: true,
+          actionCd: 300,
+          activityIds: '.ui.UpdateListActivity',
+          matches: '[vid="expand_button"][clickable=true]',
+          snapshotUrls: 'https://i.gkd.li/i/36413165',
+          exampleUrls: 'https://e.gkd.li/bde48ace-55d1-4d1c-bd8f-70e41e10a514',
+        },
+      ],
+    },
   ],
 });

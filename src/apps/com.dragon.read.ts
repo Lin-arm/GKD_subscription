@@ -177,6 +177,19 @@ export default defineGkdApp({
             '@ImageView[desc*="close"] <n View < View <2 View < ComposeView < [id="android:id/content"]',
           snapshotUrls: 'https://i.gkd.li/i/35824585',
         },
+        {
+          key: 10,
+          name: '坐标点击[x]掉电商惊喜券',
+          activityIds: '.pages.main.MainFragmentActivity',
+          position: {
+            left: 'width * 0.5',
+            bottom: 'height * 0.0469',
+            // top: 'height * 0.9531',
+          },
+          matches:
+            '@ViewGroup[visibleToUser=true][childCount=0][width>500] < [childCount=1] < [childCount=1] < [childCount=1] < ViewFactoryHolder[childCount=1] < View[childCount=1] < ComposeView[childCount=1] < [childCount=1] < [id="android:id/content"][childCount=1]',
+          snapshotUrls: 'https://i.gkd.li/i/36386961',
+        },
       ],
     },
     {

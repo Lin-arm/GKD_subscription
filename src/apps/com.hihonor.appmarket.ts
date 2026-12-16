@@ -108,5 +108,32 @@ export default defineGkdApp({
         },
       ],
     },
+    {
+      key: 6,
+      name: '功能类-安装应用时自动[忽略]安全检测',
+      desc: '①点击[忽略检测] ②确认[忽略]',
+      fastQuery: true,
+      actionMaximum: 1,
+      activityIds: '.biz_safety_check_core.activity.RiskAppDetailActivityV2',
+      rules: [
+        {
+          key: 1,
+          name: '①点击[忽略检测]',
+          matches: [
+            '[text*="未经荣耀安全审核"][visibleToUser=true]',
+            '[text="忽略检测"][clickable=true]',
+          ],
+          snapshotUrls: 'https://i.gkd.li/i/36381785',
+        },
+        {
+          key: 2,
+          preKeys: [1],
+          name: '②确认[忽略]',
+          matches: '[text="忽略"][clickable=true]',
+          snapshotUrls: 'https://i.gkd.li/i/36381770',
+          exampleUrls: 'https://e.gkd.li/b2b9a55d-debc-4a00-8492-9c1a35c61f02',
+        },
+      ],
+    },
   ],
 });
