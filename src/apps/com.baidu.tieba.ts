@@ -89,6 +89,7 @@ export default defineGkdApp({
         '.tblauncher.MainTabActivity',
         '.pb.pb.main.PbActivity',
         '.forum.ForumActivity',
+        '.LogoActivity',
       ],
       rules: [
         {
