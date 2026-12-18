@@ -7,7 +7,7 @@ export default defineGkdApp({
     {
       key: 1,
       name: '功能类-[上滑]继续看短剧',
-      desc: '出现 广告/直播间 时上滑跳过, ①读秒结束后[上滑] ②未显示[选集]时,每5秒[上滑]1次',
+      desc: '出现 广告/直播间 时上滑跳过, ①读秒结束后[上滑] ②未显示[选集/合集]时,每5秒[上滑]1次',
       fastQuery: true,
       activityIds: [
         'com.dragon.read.component.shortvideo.impl.ShortSeriesActivity', //A
@@ -55,11 +55,12 @@ export default defineGkdApp({
             '[text*="剧备字" || text="全屏观看"][height>0]', //2️⃣
             'TextView[text$="%"][text.length<5][height>-50 && height<1]', //3️⃣
           ],
-          matches: '[text="选集"][visibleToUser=false]',
+          matches: '[text="选集" || text^="合集"][visibleToUser=false]',
           snapshotUrls: [
             'https://i.gkd.li/i/32429827', //A [直播间]
             'https://i.gkd.li/i/32429877', //B 横屏
             'https://i.gkd.li/i/32429830', //C [游戏]
+            'https://i.gkd.li/i/36506834', //A [游戏], text^="合集"
           ],
           excludeSnapshotUrls: [
             'https://i.gkd.li/i/32430107', //A 显示[选集]时,停止匹配

@@ -40,11 +40,11 @@ export default defineGkdApp({
       key: 1,
       name: '局部广告',
       desc: '点击关闭',
+      fastQuery: true,
       rules: [
         {
           key: 0,
           name: '好友动态详情页广告',
-          fastQuery: true,
           activityIds: [
             'com.qzone.reborn.base.QZoneTransparentShellActivity',
             'com.qzone.reborn.base.QZoneShellActivity',
@@ -63,7 +63,6 @@ export default defineGkdApp({
           name: '推荐你试试这些玩法',
           activityIds:
             'com.qzone.reborn.feedx.activity.QZoneFriendFeedXActivity',
-          fastQuery: true,
           matches: '@[desc="关闭"] - [text="推荐你试试这些玩法"]',
           exampleUrls: 'https://e.gkd.li/6cf71a22-0e21-4877-86a7-69d84353ad5a',
           snapshotUrls: 'https://i.gkd.li/i/18236745',
@@ -71,7 +70,6 @@ export default defineGkdApp({
         // 消息列表页面顶部广告
         {
           key: 2,
-          fastQuery: true,
           activityIds: '.activity.SplashActivity',
           matches:
             '@ImageView[desc="关闭"][clickable=true][childCount=0] -2 [text$="试用超级会员"][visibleToUser=true]',
@@ -79,7 +77,6 @@ export default defineGkdApp({
         },
         {
           key: 3,
-          fastQuery: true,
           activityIds: '.activity.SplashActivity',
           matches:
             '@ImageView[clickable=true][width<100 && height<100][desc="关闭" || desc=null][index!=0] <<n FrameLayout <(2,3) * <2 [childCount=4] <2 [vid="root"]',
@@ -94,6 +91,21 @@ export default defineGkdApp({
         },
         {
           key: 4,
+          activityIds: '.activity.SplashActivity',
+          matches: '@[clickable=true] > ImageView[width<62] - [text="推广"]',
+          snapshotUrls: 'https://i.gkd.li/i/36482741',
+          exampleUrls: 'https://e.gkd.li/509bf679-90a9-4762-9e78-88eab8c63038',
+        },
+        {
+          key: 5,
+          activityIds: '.activity.QPublicFragmentActivity',
+          matches:
+            'ImageView[clickable=true][width<87 && height<87] - [text^="立即" || text^="马上" || text*="查看"][text.length<6]',
+          snapshotUrls: 'https://i.gkd.li/i/36482738', //立即参与
+          exampleUrls: 'https://e.gkd.li/7007c684-1a9c-4835-a6d5-f0a5c00fca1e',
+        },
+        {
+          key: 6,
           actionDelay: 500, //太早点击,动画未加载完容易误触
           activityIds: '.activity.QPublicFragmentActivity',
           matches:

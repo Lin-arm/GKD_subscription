@@ -71,6 +71,21 @@ export default defineGkdApp({
       ],
     },
     {
+      key: 3,
+      name: '全屏广告-卡券兑换成功弹窗',
+      desc: 'x掉',
+      rules: [
+        {
+          fastQuery: true,
+          activityIds: 'com.cmccit.webview.ac.CommonHtml5Activity',
+          matches:
+            '@Image[clickable=true][width<90] - [text="兑换成功"] < View < View < [id="sueecss_dlalog"] <n [id="app"] < View < * < * < [vid="patmentwebview"]',
+          snapshotUrls: 'https://i.gkd.li/i/36491842',
+          exampleUrls: 'https://e.gkd.li/fb7890e1-4465-44b6-9375-f9e5d568dc21',
+        },
+      ],
+    },
+    {
       key: 10,
       name: '权限提示-通知权限',
       desc: '请求推送通知弹窗，点击取消',
