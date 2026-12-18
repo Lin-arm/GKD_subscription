@@ -41,6 +41,12 @@ export default defineGkdApp({
           matches: '[text="暂不开启"][visibleToUser=true]',
           snapshotUrls: 'https://i.gkd.li/i/18342279',
         },
+        {
+          key: 1,
+          activityIds: '.notifyguidev2.NotifyGuideV2Activity',
+          matches: '@[vid="bt_cancel"][clickable=true]',
+          snapshotUrls: 'https://i.gkd.li/i/36554828',
+        },
       ],
     },
     {
