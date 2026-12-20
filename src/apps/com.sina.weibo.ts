@@ -32,14 +32,19 @@ export default defineGkdApp({
     {
       key: 9,
       name: '权限提示-通知权限',
-      desc: '自动点击暂不开启',
-      fastQuery: true,
+      desc: '点击[暂不开启/x掉]',
       rules: [
         {
           key: 0,
+          fastQuery: true,
           activityIds: '.notifyguidev2.NotifyGuideV2Activity',
-          matches: '[text="暂不开启"][visibleToUser=true]',
-          snapshotUrls: 'https://i.gkd.li/i/18342279',
+          matches:
+            '[text="暂不开启" || vid="bt_cancel"][clickable=true][visibleToUser=true]',
+          snapshotUrls: [
+            'https://i.gkd.li/i/18342279',
+            'https://i.gkd.li/i/36554828',
+          ],
+          exampleUrls: 'https://e.gkd.li/919e5627-fe35-45df-9de7-e0012c7ec2fd',
         },
       ],
     },
