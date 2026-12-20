@@ -57,7 +57,7 @@ export default defineGkdApp({
             'com.jd.lib.ttt.page.TTTMultiPageActivity',
           ],
           matches:
-            '[parent=null][right<getPrev(2).left.plus(200)] >n [width>100 && height>100] <(1,2) [childCount=2] > [name$="TextView" || name$="ImageView"][text=null || text=""][visibleToUser=true][height<88]',
+            '[parent=null][right<getPrev(2).left.plus(200)] >n [width>100 && width<350 && height>100] <(1,2) [childCount=2] > [name$="TextView" || name$="ImageView"][text=null || text=""][visibleToUser=true][height<88]',
           snapshotUrls: [
             'https://i.gkd.li/i/12642270',
             'https://i.gkd.li/i/13242002',
@@ -68,6 +68,7 @@ export default defineGkdApp({
           excludeSnapshotUrls: [
             'https://i.gkd.li/i/15110548', // [width=-40]
             'https://i.gkd.li/i/15077913', // [width=0]
+            'https://i.gkd.li/i/36618611', // 用 width<350 排除误触
           ],
         },
       ],
