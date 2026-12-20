@@ -444,32 +444,34 @@ export default defineGkdApp({
       rules: [
         {
           key: 0,
-          name: '①识别中文推广标识-打开右上角操作',
+          name: '①点击帖子右上角操作',
           matches:
             '[getChild(0).text$="推广"] <n [childCount>5] > [visibleToUser=true][desc="发帖选项"]',
           snapshotUrls: [
             'https://i.gkd.li/i/32325884',
             'https://i.gkd.li/i/34022771',
           ],
+          exampleUrls: 'https://e.gkd.li/6285db09-d909-471c-bab6-7438d739195d',
         },
         {
-          key: 10,
-          name: '②推广帖子-隐藏当前账号',
+          key: 1,
+          name: '②点击[隐藏]该用户',
           preKeys: [0],
           matches:
             '@[clickable=true] > [visibleToUser=true][text^="隐藏 @" || text^="隱藏 @" || text^="Hide @"]',
           snapshotUrls: 'https://i.gkd.li/i/36405432',
+          exampleUrls: 'https://e.gkd.li/d4216c88-bda1-40ae-988d-3c9aa3180306',
         },
         {
-          key: 11,
-          name: '③推广帖子-点击撤销恢复账号显示',
-          preKeys: [10],
+          key: 2,
+          name: '③隐藏后-点击[撤销]隐藏',
+          preKeys: [1],
           actionCd: 500,
           actionDelay: 300,
-          action: 'clickCenter',
           matches:
-            '@[name="android.view.View"][visibleToUser=true] <3 [id="in_app_notification"][visibleToUser=true] > [desc*="撤销" || desc*="撤銷" || desc*="Undo"]',
+            '@View[visibleToUser=true] <3 [id="in_app_notification"] > [desc*="撤销" || desc*="撤銷" || desc*="Undo"]',
           snapshotUrls: 'https://i.gkd.li/i/36405441',
+          exampleUrls: 'https://e.gkd.li/c7911794-1c00-4b48-9b6f-ad343ba977a7',
         },
       ],
     },
