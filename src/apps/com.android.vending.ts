@@ -159,5 +159,34 @@ export default defineGkdApp({
         },
       ],
     },
+    {
+      key: 8,
+      name: '功能类-[仍要安装]可能有害的应用',
+      desc: '(警告⚠️: 会跳过有害应用警告，请谨慎开启) ①展开[更多详情] ②点击[仍要安装]',
+      activityIds:
+        'com.google.android.finsky.protectdialogs.activity.PlayProtectDialogsActivity',
+      rules: [
+        {
+          key: 0,
+          name: '①展开[更多详情]',
+          matches: '@[clickable=true] > [visibleToUser=true][text="更多详情"]',
+          snapshotUrls: 'https://i.gkd.li/i/36615077',
+          exampleUrls: 'https://e.gkd.li/e7daf228-569a-431b-afe6-e02336b76e46',
+        },
+        {
+          key: 1,
+          preKeys: [0],
+          name: '②坐标点击[仍要安装]',
+          position: {
+            left: 'width * 0.1',
+            // top: 'height * 0.8538',
+            bottom: 'height * 0.1462',
+          },
+          matches: '[visibleToUser=true][text*="仍要安装"]',
+          snapshotUrls: 'https://i.gkd.li/i/36615080',
+          exampleUrls: 'https://e.gkd.li/84718bbc-184e-4346-a1f0-bbb74994b703',
+        },
+      ],
+    },
   ],
 });
