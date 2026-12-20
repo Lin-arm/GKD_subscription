@@ -106,6 +106,19 @@ export default defineGkdApp({
         },
         {
           key: 6,
+          activityIds:
+            'com.qzone.reborn.feedpro.activity.QzoneFriendFeedProActivity',
+          position: {
+            left: 'width * 0.9',
+            top: 'height * 0.5',
+          },
+          matches:
+            '@[desc*="广告"] <3 ViewGroup + [visibleToUser=true] > [text="今日"] -n [text="总量"]',
+          snapshotUrls: 'https://i.gkd.li/i/36618707',
+          exampleUrls: 'https://e.gkd.li/6224cb65-18e8-4b7b-981d-75edfe9d38d4',
+        },
+        {
+          key: 7,
           actionDelay: 500, //太早点击,动画未加载完容易误触
           activityIds: '.activity.QPublicFragmentActivity',
           matches:
