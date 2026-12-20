@@ -100,7 +100,7 @@ export default defineGkdApp({
           key: 5,
           activityIds: '.activity.QPublicFragmentActivity',
           matches:
-            'ImageView[clickable=true][width<87 && height<87] - [text^="立即" || text^="马上" || text*="查看"][text.length<6]',
+            '@ImageView[clickable=true][width<87 && height<87] - [text^="立即" || text^="马上" || text*="查看"][text.length<6]',
           snapshotUrls: 'https://i.gkd.li/i/36482738', //立即参与
           exampleUrls: 'https://e.gkd.li/7007c684-1a9c-4835-a6d5-f0a5c00fca1e',
         },
