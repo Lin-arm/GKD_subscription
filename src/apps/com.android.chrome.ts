@@ -11,13 +11,19 @@ export default defineGkdApp({
       rules: [
         {
           fastQuery: true,
-          activityIds: 'org.chromium.chrome.browser.ChromeTabbedActivity',
+          activityIds: [
+            'org.chromium.chrome.browser.ChromeTabbedActivity',
+            'org.chromium.chrome.browser.app.download.home.DownloadActivity',
+          ],
           matches: [
             '[text="文件可能有害"][visibleToUser=true]',
-            '[text="仍然下载"][visibleToUser=true]',
+            '[text="仍然下载"][clickable=true]',
+          ],
+          snapshotUrls: [
+            'https://i.gkd.li/i/24863365',
+            'https://i.gkd.li/i/36614288',
           ],
           exampleUrls: 'https://e.gkd.li/7fd28568-a614-4dea-8928-56a20c5780b6',
-          snapshotUrls: 'https://i.gkd.li/i/24863365',
         },
       ],
     },
