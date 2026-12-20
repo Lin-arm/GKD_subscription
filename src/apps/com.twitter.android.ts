@@ -7,7 +7,7 @@ export default defineGkdApp({
     {
       key: 1,
       name: '分段广告-主页信息流广告',
-      desc: '①点击右上角操作 ②点击[我不喜欢/屏蔽...]',
+      desc: '①识别普通广告 ②点击[我不喜欢/屏蔽...]（不处理推广帖子）',
       actionCd: 3000, // https://github.com/gkd-kit/subscription/issues/832
       fastQuery: true,
       activityIds: [
@@ -49,12 +49,10 @@ export default defineGkdApp({
           key: 3, //无快查
           activityIds: 'com.x.android.main.MainActivity',
           matches:
-            '[text^="Ad" || getChild(0).text$="推广"] <n [childCount>5] > [visibleToUser=true][desc="发帖选项"]',
+            '[text^="Ad"] <n [childCount>5] > [visibleToUser=true][desc="发帖选项"]',
           snapshotUrls: [
             'https://i.gkd.li/i/29085434', // Ad <ImageView>
             'https://i.gkd.li/i/34775442', // Ad <Button>
-            'https://i.gkd.li/i/32325884', // 已推广
-            'https://i.gkd.li/i/34022771', // 由 Cindy App 推广
             'https://i.gkd.li/i/34775454', // Ad from ...
           ],
         },
@@ -434,6 +432,46 @@ export default defineGkdApp({
             '@[text*="屏蔽"] < [clickable=true] <n ScrollView >2 [visibleToUser=true][text*="广告"]',
           snapshotUrls: 'https://i.gkd.li/i/33951005',
           exampleUrls: 'https://e.gkd.li/5a072c9d-f214-49c0-9446-cc5b185c3664',
+        },
+      ],
+    },
+    {
+      key: 16,
+      name: '分段广告-主页信息流推广帖子',
+      desc: '通过隐藏该账号发布的内容，再撤销隐藏来达到移除推广帖子的目的',
+      actionCd: 3000,
+      activityIds: 'com.x.android.main.MainActivity',
+      rules: [
+        {
+          key: 0,
+          name: '①点击帖子右上角操作',
+          matches:
+            '[getChild(0).text$="推广"] <n [childCount>5] > [visibleToUser=true][desc="发帖选项"]',
+          snapshotUrls: [
+            'https://i.gkd.li/i/32325884',
+            'https://i.gkd.li/i/34022771',
+          ],
+          exampleUrls: 'https://e.gkd.li/6285db09-d909-471c-bab6-7438d739195d',
+        },
+        {
+          key: 1,
+          name: '②点击[隐藏]该用户',
+          preKeys: [0],
+          matches:
+            '@[clickable=true] > [visibleToUser=true][text^="隐藏 @" || text^="隱藏 @" || text^="Hide @"]',
+          snapshotUrls: 'https://i.gkd.li/i/36405432',
+          exampleUrls: 'https://e.gkd.li/d4216c88-bda1-40ae-988d-3c9aa3180306',
+        },
+        {
+          key: 2,
+          name: '③隐藏后-点击[撤销]隐藏',
+          preKeys: [1],
+          actionCd: 500,
+          actionDelay: 300,
+          matches:
+            '@View[visibleToUser=true] <3 [id="in_app_notification"] > [desc*="撤销" || desc*="撤銷" || desc*="Undo"]',
+          snapshotUrls: 'https://i.gkd.li/i/36405441',
+          exampleUrls: 'https://e.gkd.li/c7911794-1c00-4b48-9b6f-ad343ba977a7',
         },
       ],
     },
