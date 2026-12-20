@@ -119,7 +119,7 @@ export default defineGkdApp({
     {
       key: 8,
       name: '功能类-全自动看广告领VIP',
-      desc: '⚠️二选一,广告一直看下去直到手动干预退出,适合需要领多天vip的用户,与单日规则互斥',
+      desc: '⚠️二选一,广告一直看下去直到手动干预退出,适合需要领多天vip的用户,与单日规则互斥 (版本越新,越难适配,建议使用低于 v19.1.0 的版本)',
       fastQuery: true,
       activityIds: 'com.ss.android.excitingvideo.ExcitingVideoActivity',
       rules: [
@@ -258,9 +258,9 @@ export default defineGkdApp({
             '[text="领取奖励" || text^="再看一个" || text="继续观看"][visibleToUser=true]',
           snapshotUrls: [
             'https://i.gkd.li/i/15140816', //再看一个获取1天VIP畅听  (v9.9.0)
-            'https://i.gkd.li/i/24521446', //再看一个获取30分钟
-            'https://i.gkd.li/i/24521416', //领取奖励
-            'https://i.gkd.li/i/24521516', //继续观看
+            'https://i.gkd.li/i/24521446', //再看一个获取30分钟 (v15.7.0)
+            'https://i.gkd.li/i/24521416', //领取奖励 (v15.7.0)
+            'https://i.gkd.li/i/24521516', //继续观看 (v15.7.0)
             // 'https://i.gkd.li/i/30292585', // v19.8.0 无可点击的节点
           ],
           exampleUrls: 'https://e.gkd.li/3b2a0948-3b77-419b-8acf-2166e1cd445c',
@@ -278,14 +278,17 @@ export default defineGkdApp({
           preKeys: [22],
           name: '④弹窗-坐标点击[领取奖励]',
           versionCode: { minimum: 100191030 },
-          actionMaximum: 13, //领取奖励继续看视频(到第14个Ad后由 key42 接管)
+          actionMaximum: 13, //领取奖励继续看视频(到第14个Ad后由 key43 接管)
           position: {
             left: 'width * 0.50',
-            top: 'width * 0.85',
+            top: 'height * 0.7329',
           },
           matches:
             '@[childCount=2] + ImageView[index=parent.childCount.minus(1)] <n [childCount=5] <<5 [id="android:id/content"]',
-          snapshotUrls: 'https://i.gkd.li/i/27359717',
+          snapshotUrls: [
+            'https://i.gkd.li/i/27359717', // v19.1.0
+            'https://i.gkd.li/i/36609751', // v19.7.0
+          ],
         },
         {
           key: 43, //接管最后一个Ad观看点击结束
@@ -295,11 +298,14 @@ export default defineGkdApp({
           order: 1,
           position: {
             left: 'width * 0.50',
-            top: 'width * 1.00',
+            top: 'height * 1.1226',
           },
           matches:
             '@[childCount=2] + ImageView[index=parent.childCount.minus(1)] <n [childCount=5] <<5 [id="android:id/content"]',
-          snapshotUrls: 'https://i.gkd.li/i/27359717',
+          snapshotUrls: [
+            'https://i.gkd.li/i/27359717', // v19.1.0
+            'https://i.gkd.li/i/36609751', // v19.7.0
+          ],
         },
         {
           key: 44,
@@ -317,7 +323,7 @@ export default defineGkdApp({
            ** [top>getPrev(3).height.div(3)] 表示目标节点的 top 要大于屏幕高度的 1/3
            ** [bottom<getPrev(3).height.div(3).times(2)] 表示目标节点的 bottom 要小于屏幕高度的 2/3
            */
-          snapshotUrls: 'https://i.gkd.li/i/31580853',
+          snapshotUrls: 'https://i.gkd.li/i/31580853', // v20.7.0
         },
 
         // 5️⃣第五段
