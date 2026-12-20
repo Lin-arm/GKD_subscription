@@ -104,27 +104,48 @@ export default defineGkdApp({
     {
       key: 7,
       name: '功能类-自动安装应用',
+      desc: '①[勾选]已了解风险 ②点击[继续安装/仍然安装] ③点击[完成]',
       fastQuery: true,
       activityIds:
         'com.huawei.appgallery.systeminstalldistservice.riskcheck.ui.activity.InstallDistActivity',
       rules: [
         {
           key: 0,
+          name: '①[勾选]已了解风险',
           matches:
             '[vid="hidden_card_checkbox"][checked=false][visibleToUser=true]',
-          exampleUrls: 'https://e.gkd.li/2de4eb7c-964e-4b24-ab5f-1460c7993a0b',
           snapshotUrls: 'https://i.gkd.li/i/18492709',
+          exampleUrls: 'https://e.gkd.li/2de4eb7c-964e-4b24-ab5f-1460c7993a0b',
         },
         {
-          preKeys: [0],
           key: 1,
-          matches: '[text="继续安装"][visibleToUser=true]',
-          exampleUrls: 'https://e.gkd.li/6b79c349-8071-4598-a337-20a2f02df2f7',
-          snapshotUrls: 'https://i.gkd.li/i/18492712',
+          name: '①点击[了解风险]',
+          matches: '[text="了解风险"][clickable=true]',
+          exampleUrls: 'https://e.gkd.li/c00587f9-20d4-42be-9425-3c3a1d8f9387',
+          snapshotUrls: 'https://i.gkd.li/i/36618232',
         },
+
+        // 第二段
         {
-          preKeys: [1],
-          key: 2,
+          key: 20,
+          preKeys: [0, 1],
+          name: '②点击[继续安装/仍然安装]',
+          matches: '[text="继续安装" || text="仍然安装"][clickable=true]',
+          snapshotUrls: [
+            'https://i.gkd.li/i/18492712',
+            'https://i.gkd.li/i/36618233',
+          ],
+          exampleUrls: [
+            'https://e.gkd.li/6b79c349-8071-4598-a337-20a2f02df2f7',
+            'https://e.gkd.li/09b1b4a0-c751-429d-b881-816c7e61cbb5',
+          ],
+        },
+
+        // 第三段
+        {
+          key: 30,
+          preKeys: [20],
+          name: '③点击[完成]',
           matches: '[text="完成"][visibleToUser=true]',
           exampleUrls: 'https://e.gkd.li/445fc7d4-8ee3-4f29-a79b-cd4c0d4fd11f',
           snapshotUrls: 'https://i.gkd.li/i/18492760',
