@@ -9,7 +9,6 @@ export default defineGkdApp({
       name: '功能类-签到成功弹窗',
       desc: '返回关闭弹窗',
       fastQuery: true,
-      matchTime: 10000,
       actionMaximum: 1,
       resetMatch: 'app',
       rules: [
@@ -17,7 +16,7 @@ export default defineGkdApp({
           action: 'back',
           matches: '[text*="签到成功"][text.length<10]',
           snapshotUrls: [
-            'https://i.gkd.li/i/13421535',
+            'https://i.gkd.li/i/36616524',
             'https://i.gkd.li/i/15048252',
           ],
         },
