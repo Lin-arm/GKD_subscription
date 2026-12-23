@@ -86,6 +86,21 @@ export default defineGkdApp({
       ],
     },
     {
+      key: 4,
+      name: '其他-已订业弹窗提醒',
+      desc: '点击x掉',
+      actionMaximum: 1,
+      resetMatch: 'app',
+      rules: [
+        {
+          fastQuery: true,
+          matches: '[text="已订业务提醒"] + [vid="img_close"][clickable=true]',
+          snapshotUrls: 'https://i.gkd.li/i/36769933',
+          exampleUrls: 'https://e.gkd.li/16157acb-547e-407f-8e98-eb20d0c9cc97',
+        },
+      ],
+    },
+    {
       key: 10,
       name: '权限提示-通知权限',
       desc: '请求推送通知弹窗，点击取消',
