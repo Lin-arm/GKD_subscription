@@ -399,17 +399,25 @@ export default defineGkdApp({
     {
       key: 17,
       name: '功能类-书友圈自动[打卡]',
+      fastQuery: true,
+      actionDelay: 300,
+      forcedTime: 10000, //偶尔进了界面但不触发
+      actionMaximum: 1,
+      resetMatch: 'match',
       rules: [
         {
-          fastQuery: true,
-          actionDelay: 300,
-          forcedTime: 10000, //偶尔进了界面但不触发
-          actionMaximum: 1,
-          resetMatch: 'match',
+          key: 0,
           activityIds: '.ui.activity.CircleHomePageActivity',
           matches: '[text="打卡"] < [vid="layoutTopButton"]',
           snapshotUrls: 'https://i.gkd.li/i/31843604',
           exampleUrls: 'https://e.gkd.li/a1fe7a7d-3863-4e5f-befc-47eae3a505f0',
+        },
+        {
+          key: 1,
+          activityIds: '.flutter.QDCircleFlutterActivity',
+          matches:
+            '[desc="发帖"] -n @View[desc="打卡"] <n View < View < View < View < FrameLayout < [id="android:id/content"]',
+          snapshotUrls: 'https://i.gkd.li/i/36771617',
         },
       ],
     },
