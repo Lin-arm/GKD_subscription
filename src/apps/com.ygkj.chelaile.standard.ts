@@ -15,6 +15,7 @@ export default defineGkdApp({
             'dev.xesam.chelaile.app.module.func.SplashActivity',
             'dev.xesam.chelaile.app.module.PanelHostActivity',
             'dev.xesam.chelaile.app.module.line.gray.LineDetailActivity',
+            'dev.xesam.chelaile.app.module.line.ui.linedetail.LineDetailActivity',
           ],
           matches:
             '@[vid="cll_all_pic_close_1"][visibleToUser=true] < FrameLayout +(1,2) LinearLayout[childCount=2] > [text$="广告"]',
@@ -23,6 +24,7 @@ export default defineGkdApp({
             'https://i.gkd.li/i/13062991',
             'https://i.gkd.li/i/13464325',
             'https://i.gkd.li/i/16987313',
+            'https://i.gkd.li/i/36741442',
           ],
         },
         {
