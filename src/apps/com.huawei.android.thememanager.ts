@@ -133,6 +133,9 @@ export default defineGkdApp({
       key: 10,
       name: '功能类-禁止添加桌面小组件',
       desc: '(警告⚠️: 会影响应用申请添加桌面小组件, 请谨慎开启), 弹窗-点击[取消]',
+      matchTime: 10000,
+      actionMaximum: 1,
+      resetMatch: 'app',
       rules: [
         {
           fastQuery: true,
