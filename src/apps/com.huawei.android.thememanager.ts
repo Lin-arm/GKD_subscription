@@ -129,5 +129,20 @@ export default defineGkdApp({
       rules: '@[text="取消"] < * - * >n [text="开启消息通知"]',
       snapshotUrls: 'https://i.gkd.li/i/12918192',
     },
+    {
+      key: 10,
+      name: '功能类-禁止添加桌面小组件',
+      desc: '(警告⚠️: 会影响应用申请添加桌面小组件, 请谨慎开启), 弹窗-点击[取消]',
+      rules: [
+        {
+          fastQuery: true,
+          activityIds: '.HwThemeManagerActivity',
+          matches:
+            '[text*="添加至桌面"] +n [visibleToUser=true] > [vid="btn_cancel"][clickable=true]',
+          snapshotUrls: 'https://i.gkd.li/i/36811098',
+          exampleUrls: 'https://e.gkd.li/efb88767-8d4c-458c-814c-82c018b62e94',
+        },
+      ],
+    },
   ],
 });
