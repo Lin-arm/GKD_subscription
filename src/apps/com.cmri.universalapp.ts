@@ -27,14 +27,35 @@ export default defineGkdApp({
       fastQuery: true,
       matchTime: 10000,
       forcedTime: 10000,
+      activityIds: [
+        '.SmartMainProxyActivity',
+        '.SmartMainActivity',
+        '.smarthome.control.view.NewCameraControlActivity',
+      ],
       rules: [
         {
-          activityIds: ['.SmartMainProxyActivity', '.SmartMainActivity'],
+          key: 0,
+          name: '点击1次[7天内不再展示]',
+          actionMaximum: 1,
+          resetMatch: 'app',
+          anyMatches: [
+            'ImageView + [text="7天内不再展示"][clickable=true]',
+            '@[vid="cbCheck"][checked=false] + [text="7天内不再展示"][clickable=false]',
+          ],
+          snapshotUrls: 'https://i.gkd.li/i/36814172',
+        },
+        {
+          key: 1,
           matches: '[vid="ivCancelDlg"][visibleToUser=true]',
           snapshotUrls: [
             'https://i.gkd.li/i/30352091',
             'https://i.gkd.li/i/28761589',
           ],
+        },
+        {
+          key: 2,
+          matches: '[vid="tv_cancel"][clickable=true][desc="关闭"]',
+          snapshotUrls: 'https://i.gkd.li/i/36814170',
         },
       ],
     },
