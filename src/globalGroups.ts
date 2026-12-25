@@ -103,14 +103,17 @@ export default defineGkdGlobalGroups([
       {
         key: 2, // 字节(穿山甲)SDK 新
         matches:
-          '@ImageView[visibleToUser=true] < [childCount=1][width<200 && height<200] < ViewGroup[width>=720] <n ViewGroup[id=null][text=null][desc.length=6][childCount>3][parent.desc="virtualNode"] >(4,5) [text*="第三方应用" || text*="扭动手机" || text*="点击或上滑" || text*="省钱好物" || text*="扭一扭" || text="向上滑动" || text*="落地页" || text*="三方APP"][visibleToUser=true]', //6️⃣
+          '@ImageView[visibleToUser=true] < [childCount=1][width<200 && height<200] < ViewGroup[width>=720] <n ViewGroup[id=null][text=null][desc.length=6][childCount>3][parent.desc="virtualNode"] >(3,4,5) [text="广告" || text*="第三方应用" || text*="扭动手机" || text*="点击或上滑" || text*="省钱好物" || text*="扭一扭" || text="向上滑动" || text*="落地页" || text*="三方APP"][visibleToUser=true]', //6️⃣
         snapshotUrls: [
-          'https://i.gkd.li/i/32141142',
-          'https://i.gkd.li/i/32436976',
-          'https://i.gkd.li/i/32437199',
-          'https://i.gkd.li/i/35126957',
-          'https://i.gkd.li/i/33348748',
-          'https://i.gkd.li/i/35778200', // [text="点击到落地页或三方APP"]
+          'https://i.gkd.li/i/28050323', // AppShare
+          'https://i.gkd.li/i/27380329', // 酷安
+          'https://i.gkd.li/i/32141142', // 搜书大师
+          'https://i.gkd.li/i/32436976', // QQ阅读
+          'https://i.gkd.li/i/32437199', // QQ阅读
+          'https://i.gkd.li/i/35126957', // Blued X
+          'https://i.gkd.li/i/33348748', // WakeUp课程表
+          'https://i.gkd.li/i/35778200', // 云成绩  [text="点击到落地页或三方APP"]
+          'https://i.gkd.li/i/36686114', // 飞常准业内版
         ],
       },
     ],
