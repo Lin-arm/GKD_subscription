@@ -41,16 +41,22 @@ export default defineGkdApp({
       name: '功能类-自动点击原图',
       fastQuery: true,
       actionMaximum: 1,
+      resetMatch: 'match',
       activityIds:
         'com.alibaba.android.dingtalk.photoui.activitys.AlbumActivity',
       rules: [
         {
           key: 0,
-          matches: 'CheckBox[vid="cb_send_origin"][text="原图"][checked=false]',
+          matches: 'CheckBox[text="原图"][checked=false]',
           snapshotUrls: [
             'https://i.gkd.li/i/13309648', //未选中 [checked=false]
             'https://i.gkd.li/i/13309845', //已选中 [checked=true]
           ],
+        },
+        {
+          key: 1,
+          matches: '@[clickable=true] >2 [text="原图"][clickable=false]',
+          snapshotUrls: 'https://i.gkd.li/i/36844338',
         },
       ],
     },
