@@ -8,13 +8,15 @@ export default defineGkdApp({
       key: 1,
       name: '功能类-文件可能有害-点击[仍然下载]',
       desc: '警告⚠️：会跳过有害文件警告，请谨慎开启',
+      fastQuery: true,
+      activityIds: [
+        'org.chromium.chrome.browser.ChromeTabbedActivity',
+        'org.chromium.chrome.browser.app.download.home.DownloadActivity',
+      ],
+      actionCd: 150, // 150ms/次
+      actionDelay: 600, //[chrome有600ms延迟保护](https://chatgpt.com/share/6b3166be-f314-83ee-9146-880422533884)
       rules: [
         {
-          fastQuery: true,
-          activityIds: [
-            'org.chromium.chrome.browser.ChromeTabbedActivity',
-            'org.chromium.chrome.browser.app.download.home.DownloadActivity',
-          ],
           matches: [
             '[text="文件可能有害"][visibleToUser=true]',
             '[text="仍然下载"][clickable=true]',
@@ -31,13 +33,15 @@ export default defineGkdApp({
       key: 2,
       name: '功能类-下载-自动确认',
       desc: '要从此网站下载吗? -> [下载]',
+      fastQuery: true,
+      activityIds: [
+        'org.chromium.chrome.browser.ChromeTabbedActivity',
+        'org.chromium.chrome.browser.app.download.home.DownloadActivity',
+      ],
+      actionCd: 150, // 150ms/次
+      actionDelay: 600, //[chrome有600ms延迟保护](https://chatgpt.com/share/6b3166be-f314-83ee-9146-880422533884)
       rules: [
         {
-          fastQuery: true,
-          activityIds: [
-            'org.chromium.chrome.browser.ChromeTabbedActivity',
-            'org.chromium.chrome.browser.app.download.home.DownloadActivity',
-          ],
           matches: [
             '[text="要从此网站下载吗？"][visibleToUser=true]',
             '[vid="positive_button"][clickable=true]',
