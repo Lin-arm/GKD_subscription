@@ -27,5 +27,25 @@ export default defineGkdApp({
         },
       ],
     },
+    {
+      key: 2,
+      name: '功能类-下载-自动确认',
+      desc: '要从此网站下载吗? -> [下载]',
+      rules: [
+        {
+          fastQuery: true,
+          activityIds: [
+            'org.chromium.chrome.browser.ChromeTabbedActivity',
+            'org.chromium.chrome.browser.app.download.home.DownloadActivity',
+          ],
+          matches: [
+            '[text="要从此网站下载吗？"][visibleToUser=true]',
+            '[vid="positive_button"][clickable=true]',
+          ],
+          snapshotUrls: 'https://i.gkd.li/i/36899163',
+          exampleUrls: 'https://e.gkd.li/22712625-dce2-40ec-96a2-469b2d9ab28b',
+        },
+      ],
+    },
   ],
 });
