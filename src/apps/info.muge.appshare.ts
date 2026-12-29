@@ -373,7 +373,7 @@ export default defineGkdApp({
       ],
     },
     {
-      key: 2,
+      key: 9,
       name: '功能类-每日签到[全自动]',
       desc: '每次app点击[我的],如果签了则休眠',
       fastQuery: true,
