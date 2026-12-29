@@ -35,11 +35,12 @@ export default defineGkdApp({
             '.client.ui.CustomScanActivity',
             'com.mcloud.login.ui.ConfirmLoginTvActivity',
           ],
-          matches: '[vid="iv_close"]',
+          matches: '[vid="iv_close" || vid="gmp_bottom_close_btn"]',
           snapshotUrls: [
-            'https://i.gkd.li/i/13627826',
+            'https://i.gkd.li/i/13627826', // iv_close
             'https://i.gkd.li/i/14549523',
             'https://i.gkd.li/i/14732062',
+            'https://i.gkd.li/i/36983119', // gmp_bottom_close_btn
           ],
         },
         {
