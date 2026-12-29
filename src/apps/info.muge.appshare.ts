@@ -95,20 +95,24 @@ export default defineGkdApp({
     },
     {
       key: 2,
-      name: '功能类-自动签到',
+      name: '功能类-每日签到[半自动]',
       desc: '①点击[签到] ②点击[我知道了]',
+      activityIds: ['.view.main.MainActivity', '.MainActivity'],
       fastQuery: true,
       rules: [
         {
           key: 0,
-          activityIds: '.view.main.MainActivity',
+          name: '①点击[签到]xml首页',
+          versionCode: { maximum: 391 }, // 392开始,往大不匹配
           matches: '[text="签到"][vid="tvSign"]',
           snapshotUrls: 'https://i.gkd.li/i/13931265',
           excludeSnapshotUrls: 'https://i.gkd.li/i/22319703', // 排除首页的 [text="签到"][vid=null] 按钮
         },
+
         {
           key: 1,
-          activityIds: '.MainActivity',
+          name: '①点击[签到]Compose首页',
+          versionCode: { minimum: 391 }, // 390开始,往小的不匹配
           matches:
             '@[clickable=true][width>height] > [clickable=false][text="签到"]',
           snapshotUrls: [
@@ -117,12 +121,22 @@ export default defineGkdApp({
           ],
           excludeSnapshotUrls: 'https://i.gkd.li/i/24563260', //用 [width>height] 排除
         },
+        {
+          key: 2,
+          name: '①点击[签到]Compose子页',
+          versionCode: { minimum: 391 }, // 390开始,往小的不匹配
+          matches:
+            '@View[getChild(0).text="立即签到"][clickable=true] < View[index=parent.childCount.minus(1)] <n View[childCount>=3] <<4 ComposeView < [id="android:id/content"]',
+          snapshotUrls: 'https://i.gkd.li/i/36976002',
+          exampleUrls: 'https://e.gkd.li/f1402aaf-02bd-428a-b1b4-b7402b62bdc6',
+        },
 
-        // 第二段
+        // 点击[完成]
         {
           key: 20,
+          name: '②点击[完成]xml',
           preKeys: [0],
-          activityIds: '.view.main.MainActivity',
+          versionCode: { maximum: 391 }, // 392开始,往大不匹配
           matches:
             '[vid="tvClose"][text="我知道了" || text="确定"][clickable=true][visibleToUser=true]',
           snapshotUrls: [
@@ -133,13 +147,27 @@ export default defineGkdApp({
         },
         {
           key: 21,
-          preKeys: [1],
-          activityIds: '.MainActivity',
-          matches: '@[clickable=true] > [childCount=0][text="我知道了"]',
+          name: '②点击[完成]ComposeUI',
+          versionCode: { minimum: 391 }, // 390开始,往小的不匹配
+          preKeys: [1, 2],
+          matches:
+            '@View[getChild(0).text="我知道了"][clickable=true] <n [childCount>3] <<(8-n) [id="android:id/content"]',
           snapshotUrls: [
             'https://i.gkd.li/i/24376307',
             'https://i.gkd.li/i/36766675',
+            'https://i.gkd.li/i/36979031', //签到[子页]
           ],
+          exampleUrls: 'https://e.gkd.li/91f80c63-b347-40f0-b4ba-332e4a3772f0',
+        },
+        {
+          preKeys: [21],
+          name: '③退出[签到页]',
+          matchTime: 3000,
+          matches:
+            '@View[index=parent.childCount.minus(1)][childCount=1][getChild(0).text="今日已签"] <n * <<(8-n) * <<4 ComposeView < [id="android:id/content"]',
+          action: 'back',
+          snapshotUrls: 'https://i.gkd.li/i/36978605',
+          exampleUrls: 'https://e.gkd.li/55729e21-e9f9-48c3-a203-6e77b10988e4',
         },
       ],
     },
@@ -341,6 +369,93 @@ export default defineGkdApp({
             'Button - [desc="应用更新"] < @View[clickable=true] <5 View < View < View < View < ComposeView < [id="android:id/content"]',
           snapshotUrls: 'https://i.gkd.li/i/32435116',
           exampleUrls: 'https://e.gkd.li/362e7d1e-d4a4-4a27-90ca-b53af995d9f8',
+        },
+      ],
+    },
+    {
+      key: 2,
+      name: '功能类-每日签到[全自动]',
+      desc: '每次app点击[我的],如果签了则休眠',
+      fastQuery: true,
+      activityIds: ['.MainActivity', '.view.main.MainActivity'],
+      resetMatch: 'app',
+      forcedTime: 4000, // 无感,启用主动查询4s
+      priorityTime: 6000, // 提升优先级
+      actionCd: 300,
+      actionMaximum: 1,
+      rules: [
+        {
+          key: 0,
+          name: '①点击[我]',
+          matchTime: 4000, // 4s后休眠
+          matches:
+            '@View[getChild(0).desc^="我的"][clickable=true] <n View <n View[childCount>3] <<4  ComposeView < [id="android:id/content"]',
+          snapshotUrls: 'https://i.gkd.li/i/36975474',
+          exampleUrls: 'https://e.gkd.li/ea210acb-d846-4e33-a39d-bf865511c05c',
+        },
+        // 分支1:判断是否签到
+        // 支线1-1 [签完了]
+        {
+          preKeys: [0],
+          name: '②[已签到]返回',
+          matches:
+            '@View[getChild(0).text="已签到"] < * <2 View[childCount>3] <<4  ComposeView < [id="android:id/content"]',
+          action: 'back', // 返回主页
+          snapshotUrls: 'https://i.gkd.li/i/36975549',
+          exampleUrls: 'https://e.gkd.li/fb3c0a80-e109-49b4-a651-9de2cf858071',
+        },
+
+        // 支线2-1.1 [未签到]
+        {
+          preKeys: [0],
+          key: 1,
+          name: '②[未签到]',
+          matches:
+            '@View[getChild(0).text="签到"] < * <2 View[childCount>3] <<4  ComposeView < [id="android:id/content"]',
+        },
+        // 支线2-1.2 去[签到]
+        {
+          preKeys: [1],
+          name: '③点击[签到]',
+          matches:
+            '@View[getChild(0).text="立即签到"][clickable=true] < View[index=parent.childCount.minus(1)] <n View[childCount>=3] <<4 ComposeView < [id="android:id/content"]',
+          snapshotUrls: 'https://i.gkd.li/i/36976002',
+          exampleUrls: 'https://e.gkd.li/f1402aaf-02bd-428a-b1b4-b7402b62bdc6',
+        },
+
+        // 支线2-1.3 点击[完成]
+        {
+          key: 20,
+          name: '④点击[完成]xml',
+          preKeys: [0],
+          versionCode: { maximum: 391 }, // 392开始,往大不匹配
+          matches:
+            '[vid="tvClose"][text="我知道了" || text="确定"][clickable=true][visibleToUser=true]',
+        },
+        {
+          key: 21,
+          name: '④点击[完成]ComposeUI',
+          versionCode: { minimum: 391 }, // 390开始,往小的不匹配
+          preKeys: [1],
+          matches:
+            '@View[getChild(0).text="我知道了"][clickable=true] <n [childCount>3] <<(8-n) [id="android:id/content"]',
+          snapshotUrls: [
+            'https://i.gkd.li/i/24376307',
+            'https://i.gkd.li/i/36979031',
+          ],
+          exampleUrls: 'https://e.gkd.li/91f80c63-b347-40f0-b4ba-332e4a3772f0',
+        },
+
+        // 支线2-1.4 退出[签到页]
+        {
+          preKeys: [20, 21],
+          name: '⑤退出[签到页]',
+          matchTime: 3000,
+          matches:
+            '@View[index=parent.childCount.minus(1)][childCount=1][getChild(0).text="今日已签"] <n * <<(8-n) * <<4 ComposeView < [id="android:id/content"]',
+          action: 'back',
+          snapshotUrls: 'https://i.gkd.li/i/36978605',
+          exampleUrls: 'https://e.gkd.li/55729e21-e9f9-48c3-a203-6e77b10988e4',
         },
       ],
     },
