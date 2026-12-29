@@ -58,5 +58,23 @@ export default defineGkdApp({
         },
       ],
     },
+    {
+      key: 5,
+      name: '功能类-付款后自动点击完成',
+      fastQuery: true,
+      rules: [
+        {
+          key: 0,
+          name: '支付完成',
+          action: 'clickCenter', // https://github.com/AIsouler/GKD_subscription/issues/1028
+          activityIds:
+            'com.meituan.android.hybridcashier.HybridCashierActivity',
+          matches:
+            '@Button[text="完成"][clickable=true] < View[index=parent.childCount.minus(1)] <n View <<(4-n) View - TextView < View <<(3-n) WebView[text="支付成功"][visibleToUser=true] <<2 [vid="mil_container"]',
+          snapshotUrls: 'https://i.gkd.li/i/36926773',
+          exampleUrls: 'https://e.gkd.li/8a020236-79f2-4af5-9959-67fc43f75b74',
+        },
+      ],
+    },
   ],
 });
