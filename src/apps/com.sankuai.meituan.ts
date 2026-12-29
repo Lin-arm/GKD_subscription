@@ -302,6 +302,7 @@ export default defineGkdApp({
       rules: [
         {
           key: 0,
+          name: '商家接单',
           activityIds:
             'com.sankuai.waimai.platform.machpro.container.WMMPActivity',
           matches:
@@ -313,15 +314,17 @@ export default defineGkdApp({
         },
         {
           key: 1,
+          name: '支付完成',
           action: 'clickCenter', // https://github.com/AIsouler/GKD_subscription/issues/1028
           activityIds:
             'com.meituan.android.hybridcashier.HybridCashierActivity',
           matches:
-            '[text="支付成功"] >(5,7) @[visibleToUser=true][text="完成"] <<n [vid="mil_container"]',
+            '@Button[text="完成"][clickable=true] < View[index=parent.childCount.minus(1)] <n View <<(4-n) View - TextView < View <<(3-n) WebView[text="支付成功"][visibleToUser=true] <<2 [vid="mil_container"]',
           snapshotUrls: [
             'https://i.gkd.li/i/14392284',
             'https://i.gkd.li/i/26628762',
           ],
+          exampleUrls: 'https://e.gkd.li/9acdeb13-14f3-4cc3-b083-4fa68ed4daac',
         },
       ],
     },
