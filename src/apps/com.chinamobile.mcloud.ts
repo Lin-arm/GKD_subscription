@@ -98,5 +98,21 @@ export default defineGkdApp({
         },
       ],
     },
+    {
+      key: 6,
+      name: '评价提示',
+      fastQuery: true,
+      activityIds: '.client.ui.MenuActivity',
+      rules: [
+        {
+          key: 0,
+          name: '我的->[横幅气泡]',
+          matches:
+            '[text*="评价"] <<(6-n) WebView + [vid="ivClose"][clickable=true]',
+          snapshotUrls: 'https://i.gkd.li/i/36983818',
+          exampleUrls: 'https://e.gkd.li/cbf70d28-63cb-4811-afd9-debc00a50393',
+        },
+      ],
+    },
   ],
 });
