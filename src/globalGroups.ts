@@ -98,6 +98,7 @@ export default defineGkdGlobalGroups([
           'https://i.gkd.li/i/35538338',
 
           //5️⃣
+          'https://i.gkd.li/i/13322227', // 百度贴吧(无快查)
           'https://i.gkd.li/i/31332983', // 知乎(无快查)
         ],
       },
