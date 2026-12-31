@@ -238,5 +238,24 @@ export default defineGkdApp({
         },
       ],
     },
+    {
+      key: 10,
+      name: '功能类-未通过检测-仍要安装',
+      desc: '坐标点击[仍要安装]',
+      rules: [
+        {
+          fastQuery: true,
+          activityIds: '.FlymePackageInstallerActivity',
+          position: {
+            left: 'width * 0.8124',
+            top: 'height * 0.7788',
+          },
+          matches:
+            '[text*="仍要安装"][text*="未通过"][text*="检测"][visibleToUser=true]',
+          snapshotUrls: 'https://i.gkd.li/i/37039730',
+          exampleUrls: 'https://e.gkd.li/f062cb33-4192-4cb4-a0a6-b5cdff3e1bc2',
+        },
+      ],
+    },
   ],
 });
