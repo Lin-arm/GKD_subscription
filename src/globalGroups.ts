@@ -37,6 +37,7 @@ export default defineGkdGlobalGroups([
           'https://i.gkd.li/i/23557410',
           'https://i.gkd.li/i/13198082', // [text="互动广告 | 已Wi-Fi预加载"]
           'https://i.gkd.li/i/35394224', // [text="广告"]
+          'https://i.gkd.li/i/18668852', // 雷神加速器
 
           // text*="跳 过"
           'https://i.gkd.li/i/13421452',
@@ -77,7 +78,7 @@ export default defineGkdGlobalGroups([
       {
         key: 1, // 字节(穿山甲)SDK
         anyMatches: [
-          '@View[text=null][clickable=true][childCount=0][visibleToUser=true][width<200 && height<200] -(1,2) FrameLayout[text=null][desc=null][(childCount=1 && parent.childCount>2 && parent.getChild(parent.childCount.minus(1)).name$="TextView") || (childCount=3 && getChild(2).name$="TextView")] >(n+6) [text*="第三方应用" || text*="扭动手机" || text*="点击或上滑" || text*="省钱好物" || text*="扭一扭" || text*="落地页" || text*="三方APP"][visibleToUser=true]', //4️⃣
+          '@View[text=null][clickable=true][childCount=0][visibleToUser=true][width<200 && height<200] -(1,2) FrameLayout[text=null][desc=null][(childCount=1 && parent.childCount>2 && parent.getChild(parent.childCount.minus(1)).name$="TextView") || (childCount=3 && getChild(2).name$="TextView")] >(n+5) [text*="第三方应用" || text*="扭动手机" || text*="点击或上滑" || text*="省钱好物" || text*="扭一扭" || text*="落地页" || text*="三方APP"][visibleToUser=true]', //4️⃣
           '@View[text=null][clickable=true][childCount=0][visibleToUser=true][width<200 && height<200] <n FrameLayout[childCount>2 && childCount<6][text=null][desc=null] >(1,2) TextView[index=parent.childCount.minus(1)][childCount=0][visibleToUser=true][width<150 && width>height.times(2)]', //5️⃣ 无快查版
         ],
         snapshotUrls: [
@@ -90,13 +91,16 @@ export default defineGkdGlobalGroups([
           'https://i.gkd.li/i/23549504', // text*="扭一扭"
           'https://i.gkd.li/i/30968922', // 知乎
           'https://i.gkd.li/i/35850701', // text="点击到落地页或三方APP"
+          'https://i.gkd.li/i/14546304', // >(n+5)
 
           //4️⃣  (childCount=3 && getChild(2).name$="TextView")
           'https://i.gkd.li/i/34136348',
           'https://i.gkd.li/i/34367435',
           'https://i.gkd.li/i/35538338',
+          'https://i.gkd.li/i/34514159', // 豆瓣
 
           //5️⃣
+          'https://i.gkd.li/i/13322227', // 百度贴吧(无快查)
           'https://i.gkd.li/i/31332983', // 知乎(无快查)
         ],
       },

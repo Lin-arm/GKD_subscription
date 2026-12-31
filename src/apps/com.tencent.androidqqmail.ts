@@ -10,29 +10,29 @@ export default defineGkdApp({
       fastQuery: true,
       matchTime: 10000,
       actionMaximum: 1,
-      actionMaximumKey: 0,
+      actionMaximumKey: 101,
       resetMatch: 'app',
       priorityTime: 10000,
       rules: [
         {
-          key: 0, //全局开屏-选择器1️⃣
+          key: 101, //全局开屏-选择器1️⃣
           matches:
             '[text*="跳过"][text.length<10][width<500 && height<300][visibleToUser=true]',
         },
         {
-          key: 1, //全局开屏-选择器2️⃣
+          key: 102, //全局开屏-选择器2️⃣
           matches:
             '@[name$="View" || name$="LinearLayout"][clickable=true][childCount<3][width<300 && height<200] -(1,2) [text^="互动广告" || text="广告"][visibleToUser=true]',
         },
         {
-          key: 2, //全局开屏-选择器4️⃣
+          key: 104, //全局开屏-选择器4️⃣
           matches:
-            '@View[text=null][clickable=true][childCount=0][visibleToUser=true][width<200 && height<200] -(1,2) FrameLayout[text=null][desc=null][(childCount=1 && parent.childCount>2 && parent.getChild(parent.childCount.minus(1)).name$="TextView") || (childCount=3 && getChild(2).name$="TextView")] >(n+6) [text*="第三方应用" || text*="扭动手机" || text*="点击或上滑" || text*="省钱好物" || text*="扭一扭"][visibleToUser=true]',
+            '@View[text=null][clickable=true][childCount=0][visibleToUser=true][width<200 && height<200] -(1,2) FrameLayout[text=null][desc=null][(childCount=1 && parent.childCount>2 && parent.getChild(parent.childCount.minus(1)).name$="TextView") || (childCount=3 && getChild(2).name$="TextView")] >(n+5) [text*="第三方应用" || text*="扭动手机" || text*="点击或上滑" || text*="省钱好物" || text*="扭一扭" || text*="落地页" || text*="三方APP"][visibleToUser=true]',
         },
         {
-          key: 3, //全局开屏-选择器6️⃣
+          key: 106, //全局开屏-选择器6️⃣
           matches:
-            '@ImageView[visibleToUser=true] < [childCount=1][width<200 && height<200] < ViewGroup[width>=720] <n ViewGroup[id=null][text=null][desc.length=6][childCount=5][parent.desc="virtualNode"] >4 [text*="第三方应用" || text*="扭动手机" || text*="点击或上滑" || text*="省钱好物" || text*="扭一扭" || text="向上滑动"][visibleToUser=true]',
+            '@ImageView[visibleToUser=true] < [childCount=1][width<200 && height<200] < ViewGroup[width>=720] <n ViewGroup[id=null][text=null][desc.length=6][childCount>3][parent.desc="virtualNode"] >(3,4,5) [text="广告" || text*="第三方应用" || text*="扭动手机" || text*="点击或上滑" || text*="省钱好物" || text*="扭一扭" || text="向上滑动" || text*="落地页" || text*="三方APP"][visibleToUser=true]',
         },
         {
           key: 4,
