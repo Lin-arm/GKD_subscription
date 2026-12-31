@@ -96,6 +96,7 @@ export default defineGkdGlobalGroups([
           'https://i.gkd.li/i/34136348',
           'https://i.gkd.li/i/34367435',
           'https://i.gkd.li/i/35538338',
+          'https://i.gkd.li/i/34514159', // 豆瓣
 
           //5️⃣
           'https://i.gkd.li/i/13322227', // 百度贴吧(无快查)
