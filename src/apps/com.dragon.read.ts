@@ -246,11 +246,12 @@ export default defineGkdApp({
         {
           key: 2,
           matches:
-            '@[id=null][visibleToUser=true][width<121 && height<121][childCount<2][left>prev.width.div(10).times(9)][top>prev.height.div(8).times(7)] <<n [vid="root_view"]',
+            '@[id=null][text=null][visibleToUser=true][width<121 && height<121][width.times(100).div(height)<=120][childCount<2][left>prev.width.div(10).times(9)][top>prev.height.div(8).times(7)] <<n [vid="root_view"]',
           /*
            ** 从选择器右侧 [vid="root_view"] 节点获取屏幕宽高, 要求目标节点位于屏幕右下角
            ** [left>prev.width.div(10).times(9)] 表示目标节点的 left 要大于屏幕宽度的 9/10
            ** [top>prev.height.div(8).times(7)] 表示目标节点的 top 要大于屏幕高度的 7/8
+           ** [width.times(100).div(height)<=120] , 表示目标节点的 宽高比 小于等于1.2
            */
           snapshotUrls: [
             'https://i.gkd.li/i/28781063',
@@ -258,6 +259,10 @@ export default defineGkdApp({
             'https://i.gkd.li/i/24189900',
             'https://i.gkd.li/i/24205810',
             'https://i.gkd.li/i/28800387', // 目标节点 [clickable=false]
+          ],
+          excludeSnapshotUrls: [
+            'https://i.gkd.li/i/37035015', //用 [text=null] 排除误触
+            'https://i.gkd.li/i/37035016', //用 [width.times(100).div(height)<=120] 排除
           ],
           exampleUrls: 'https://e.gkd.li/1f431aef-3464-4f53-90e4-3f1bd9cca922', // 限制范围示意图
         },
