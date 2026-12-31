@@ -37,6 +37,7 @@ export default defineGkdGlobalGroups([
           'https://i.gkd.li/i/23557410',
           'https://i.gkd.li/i/13198082', // [text="互动广告 | 已Wi-Fi预加载"]
           'https://i.gkd.li/i/35394224', // [text="广告"]
+          'https://i.gkd.li/i/18668852', // 雷神加速器
 
           // text*="跳 过"
           'https://i.gkd.li/i/13421452',
