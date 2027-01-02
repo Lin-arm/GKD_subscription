@@ -23,7 +23,8 @@ export default defineGkdApp({
           key: 1,
           name: '开通会员弹窗',
           matches:
-            '[text*="开通会员"][visibleToUser=true] -n @TextView[vid=null][text=""][desc=null][width.minus(height)<10 && height.minus(width)<10] < [childCount>5] < * <2 View <<4 [vid="webView"]',
+            '[text*="开通会员"][visibleToUser=true] -n @TextView[vid=null][text=""][desc=null][width.minus(height)<10 && height.minus(width)<10] < [childCount>5] < * <2 View <<(6-n) [vid="webView"]',
+          // [width.minus(height)<10 && height.minus(width)<10] 比对容器长宽是否为正方形
           snapshotUrls: 'https://i.gkd.li/i/37069059',
           exampleUrls: 'https://e.gkd.li/382adbf7-5e16-4958-ad7d-ca94e2b9cc86',
         },
