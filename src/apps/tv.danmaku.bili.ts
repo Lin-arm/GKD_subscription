@@ -252,10 +252,8 @@ export default defineGkdApp({
       rules: [
         {
           key: 0,
-          anyMatches: [
-            '[desc^="广告,"][id$="ad_tint_frame" || id$="root_container" || id$="constraintLayout"][visibleToUser=true] >(1,2,3) [vid="more" || id="tv.danmaku.bili.adbiz:id/more"][visibleToUser=true]',
-            '[id$="twist_text" || id$="tv_download_status" || id$="feed_download_tag_text"] <<n [id$="ad_tint_frame" || id$="root_container" || id$="constraintLayout"][desc=null || (desc!^="广告," && desc!^="创作推广," && desc!^="会员购,")][visibleToUser=true] >(1,2,3) [vid="more" || id="tv.danmaku.bili.adbiz:id/more"][visibleToUser=true]',
-          ],
+          matches:
+            '[desc^="广告," || desc^=",视频," || desc=null][id$="ad_tint_frame" || id$="root_container" || id$="constraintLayout"][visibleToUser=true] >(1,2,3) [vid="more" || id="tv.danmaku.bili.adbiz:id/more"]',
           snapshotUrls: [
             'https://i.gkd.li/i/14083540', // 广告 [vid="ad_tint_frame"] >2 [vid="more"]
             'https://i.gkd.li/i/14588315', // 广告 [vid="ad_tint_frame"] >2 [vid="more"]
@@ -270,14 +268,19 @@ export default defineGkdApp({
         {
           preKeys: [0],
           key: 50,
-          name: '②点击[不感兴趣/相似内容过多]',
+          name: '②点击[不感兴趣/内容过多]等',
           matches:
-            '@[clickable=true] > [text="相似内容过多" || text="不感兴趣" || text="up主不感兴趣"]',
+            '@[clickable=true] > [text="此类内容过多" || text="相似内容过多" || text="不感兴趣" || text="up主不感兴趣" || text="对该up的直播不感兴趣" || text="我不想看" || text="引人不适" || text="不喜欢此商品"]',
           snapshotUrls: [
             'https://i.gkd.li/i/13625309', //up主不感兴趣
             'https://i.gkd.li/i/13742257', //不感兴趣
             'https://i.gkd.li/i/14155801', //不感兴趣、相似内容过多
             'https://i.gkd.li/i/18274380', //相似内容过多、up主不感兴趣
+            'https://i.gkd.li/i/18292926', //对该up的直播不感兴趣
+            'https://i.gkd.li/i/20710223', //我不想看
+            'https://i.gkd.li/i/23687208', //引人不适
+            'https://i.gkd.li/i/24836772', //此类内容过多
+            'https://i.gkd.li/i/34849877', //不喜欢此商品
           ],
           excludeSnapshotUrls: [
             'https://i.gkd.li/i/18292929',
@@ -287,27 +290,28 @@ export default defineGkdApp({
         {
           preKeys: [50],
           key: 70,
-          name: '③点击[相似内容过多]',
+          name: '③点击[xx内容过多]',
           matches:
-            '@FrameLayout[clickable=true] > [text="相似内容过多"][visibleToUser=true]',
+            '@FrameLayout[clickable=true] > [text="此类内容过多" || text="相似内容过多"][visibleToUser=true]',
           exampleUrls: 'https://e.gkd.li/2aba6082-1047-464e-959c-82ee62e492aa',
-          snapshotUrls: 'https://i.gkd.li/i/20720187',
+          snapshotUrls: [
+            'https://i.gkd.li/i/20718890',
+            'https://i.gkd.li/i/20720187',
+          ],
         },
       ],
     },
     {
       key: 1001, // 拆分于key10, 功能相似, 故让其俩挨在一起
       name: '分段广告-首页推荐推广卡片',
-      desc: '创作推广/直播推广/会员购/起飞大卡 等',
+      desc: '创作推广/直播/会员购 等',
       fastQuery: true,
       activityIds: '.MainActivityV2',
       rules: [
         {
           key: 0,
-          anyMatches: [
-            '[desc^="创作推广," || desc^="会员购,"][id$="ad_tint_frame" || id$="root_container" || id$="constraintLayout"][visibleToUser=true] >(1,2,3) [vid="more" || id="tv.danmaku.bili.adbiz:id/more"][visibleToUser=true]',
-            '[vid="live_badge_title" || id="tv.danmaku.bili.adbiz:id/live_marker_container"] <<n [id$="root_container" || id$="constraintLayout"][desc=null || desc!^="广告,"][visibleToUser=true] >(1,2,3) [vid="more" || id="tv.danmaku.bili.adbiz:id/more"][visibleToUser=true]',
-          ],
+          matches:
+            '[desc!^="广告," && desc!^=",视频,"][id$="ad_tint_frame" || id$="root_container" || id$="constraintLayout"][visibleToUser=true] >(1,2,3) [vid="more" || id="tv.danmaku.bili.adbiz:id/more"]',
           snapshotUrls: [
             'https://i.gkd.li/i/18306851', // 创作推广 [vid="ad_tint_frame"] >2 [vid="more"]
             'https://i.gkd.li/i/23123800', // 直播ad [id$="root_container"]
@@ -333,6 +337,9 @@ export default defineGkdApp({
             '@[clickable=true] > [text="此类内容过多" || text="相似内容过多" || text="不感兴趣" || text="up主不感兴趣" || text="对该up的直播不感兴趣" || text="我不想看" || text="引人不适" || text="不喜欢此商品"]',
           snapshotUrls: [
             'https://i.gkd.li/i/13625309', //up主不感兴趣
+            'https://i.gkd.li/i/13742257', //不感兴趣
+            'https://i.gkd.li/i/14155801', //不感兴趣、相似内容过多
+            'https://i.gkd.li/i/18274380', //相似内容过多、up主不感兴趣
             'https://i.gkd.li/i/18292926', //对该up的直播不感兴趣
             'https://i.gkd.li/i/20710223', //我不想看
             'https://i.gkd.li/i/23687208', //引人不适
@@ -486,26 +493,26 @@ export default defineGkdApp({
     {
       key: 15,
       name: '分段广告-视频详情页下方广告',
-      desc: '关闭下方商业广告及暂停时出现的广告',
+      desc: '关闭下方商业广告, 含暂停时出现的广告',
       fastQuery: true,
       activityIds: 'com.bilibili.ship.theseus.detail.UnitedBizDetailsActivity',
       rules: [
         {
           key: 0,
-          name: '商业广告',
+          name: '广告/推广',
           matches:
-            '[id$="ad_tint_frame"][desc=null || (desc!^="," && desc!^="创作推广," && desc!^="会员购,")][visibleToUser=true] >(1,2) [vid="more" || vid="more_layout" || id="tv.danmaku.bili.adbiz:id/more" || id="tv.danmaku.bili.adbiz:id/more_layout"][visibleToUser=true]',
+            '[id$="ad_tint_frame"][desc=null || (desc!^="," && desc!^="创作推广," && desc!^="会员购,")][visibleToUser=true] >(1,2) [vid="more" || vid="more_layout" || id="tv.danmaku.bili.adbiz:id/more" || id="tv.danmaku.bili.adbiz:id/more_layout"]',
           snapshotUrls: [
             'https://i.gkd.li/i/17675629', // [vid="more"]
             'https://i.gkd.li/i/21552836',
             'https://i.gkd.li/i/21705345',
 
-            'https://i.gkd.li/i/20739380', // [id="tv.danmaku.bili.adbiz:id/more"]
+            'https://i.gkd.li/i/20739380', // [id="tv.danmaku.bili.adbiz:id/more"]  ; key1501 游戏
             'https://i.gkd.li/i/20744764',
 
             'https://i.gkd.li/i/20794380', // [id="tv.danmaku.bili.adbiz:id/more_layout"]
 
-            'https://i.gkd.li/i/21947622', // [vid="more_layout"]
+            'https://i.gkd.li/i/21947622', // [vid="more_layout"]  ; key1501 纪录片
             'https://i.gkd.li/i/28908101', // [vid="more_layout"] 视频暂停播放时出现的广告
           ],
         },
@@ -516,21 +523,37 @@ export default defineGkdApp({
           preKeys: [0],
           name: '②点击[不感兴趣]',
           matches:
-            '@[clickable=true] > [text*="不感兴趣" || text="相似内容过多" || text*="不想看" || text$="质量差"]',
+            '@[clickable=true] > [text*="不感兴趣" || text="相似内容过多" || text*="不想看" || text$="质量差" || text="减少直播推荐" || text="和当前视频无关" || text="不喜欢此商品"]',
           exampleUrls: 'https://e.gkd.li/23937c2d-379c-4fb5-aaee-7295bcf0afca',
           snapshotUrls: [
             'https://i.gkd.li/i/17676025',
+            'https://i.gkd.li/i/17676149',
             'https://i.gkd.li/i/17677147',
+            'https://i.gkd.li/i/18296940', // 对该up的直播不感兴趣
+            'https://i.gkd.li/i/18306839',
             'https://i.gkd.li/i/20739391', // 不感兴趣、推广质量差
+            'https://i.gkd.li/i/24015691', // 我不想看
             'https://i.gkd.li/i/24336415',
             'https://i.gkd.li/i/28659010', // 不想看该内容、广告质量差
+            'https://i.gkd.li/i/30885647', // 减少直播推荐、和当前视频无关
+            'https://i.gkd.li/i/36809333', // 不喜欢此商品
           ],
+        },
+        {
+          key: 51,
+          preKeys: [0],
+          name: '②点击[不感兴趣]2', //无快查版
+          actionCdKey: 50,
+          actionMaximumKey: 50,
+          matches:
+            '@[clickable=true] > [visibleToUser=true][text*="不感兴趣" || text="相似内容过多" || text*="不想看" || text$="质量差" || text="减少直播推荐" || text="和当前视频无关"]',
+          snapshotUrls: ['https://i.gkd.li/i/34722513'],
         },
 
         // 第三段
         {
           key: 70,
-          preKeys: [50],
+          preKeys: [50, 51],
           name: '③点击[关闭]',
           anyMatches: [
             '[vid="close_dislike"][visibleToUser=true]',
@@ -547,7 +570,7 @@ export default defineGkdApp({
     {
       key: 1501, // 拆分于key15, 功能相似, 故让其俩挨在一起
       name: '分段广告-视频详情页下方推荐卡片',
-      desc: '关闭推荐列表中的[课堂/纪录片/游戏/直播]及推广/商品卡片',
+      desc: '关闭[直播/纪录片/课堂/游戏/推广]卡片',
       fastQuery: true,
       activityIds: 'com.bilibili.ship.theseus.detail.UnitedBizDetailsActivity',
       rules: [
@@ -571,9 +594,9 @@ export default defineGkdApp({
         },
         {
           key: 1,
-          name: '推广/会员购卡片',
+          name: '推广/会员购',
           matches:
-            '[id$="ad_tint_frame"][desc^="," || desc^="创作推广," || desc^="会员购,"][visibleToUser=true] >(1,2) [vid="more" || vid="more_layout" || id="tv.danmaku.bili.adbiz:id/more" || id="tv.danmaku.bili.adbiz:id/more_layout"][visibleToUser=true]',
+            '[id$="ad_tint_frame"][desc^="," || desc^="创作推广," || desc^="会员购,"][visibleToUser=true] >(1,2) [vid="more" || vid="more_layout" || id="tv.danmaku.bili.adbiz:id/more" || id="tv.danmaku.bili.adbiz:id/more_layout"]',
           snapshotUrls: [
             'https://i.gkd.li/i/17675629',
             'https://i.gkd.li/i/28908101',
@@ -589,10 +612,15 @@ export default defineGkdApp({
             '@[clickable=true] > [text*="不感兴趣" || text="相似内容过多" || text*="不想看" || text$="质量差" || text="减少直播推荐" || text="和当前视频无关" || text="不喜欢此商品"]',
           exampleUrls: 'https://e.gkd.li/23937c2d-379c-4fb5-aaee-7295bcf0afca',
           snapshotUrls: [
+            'https://i.gkd.li/i/17676025',
             'https://i.gkd.li/i/17676149',
+            'https://i.gkd.li/i/17677147',
             'https://i.gkd.li/i/18296940', // 对该up的直播不感兴趣
             'https://i.gkd.li/i/18306839',
+            'https://i.gkd.li/i/20739391', // 不感兴趣、推广质量差
             'https://i.gkd.li/i/24015691', // 我不想看
+            'https://i.gkd.li/i/24336415',
+            'https://i.gkd.li/i/28659010', // 不想看该内容、广告质量差
             'https://i.gkd.li/i/30885647', // 减少直播推荐、和当前视频无关
             'https://i.gkd.li/i/36809333', // 不喜欢此商品
           ],
