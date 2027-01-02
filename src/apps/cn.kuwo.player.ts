@@ -6,34 +6,26 @@ export default defineGkdApp({
   groups: [
     {
       key: 1,
-      name: '全屏广告-酷我会员日弹窗',
+      name: '全屏广告',
       fastQuery: true,
-      matchTime: 10000,
-      actionMaximum: 1,
+      matchTime: 16000,
+      actionMaximum: 3,
       resetMatch: 'app',
+      activityIds: '.activities.MainActivity',
       rules: [
         {
-          activityIds: '.activities.MainActivity',
+          key: 0,
+          name: '酷我会员日弹窗',
           matches: '[vid="iv_business_personal_dia_close"]',
           snapshotUrls: 'https://i.gkd.li/i/13974483', //无vid旧快照
         },
-      ],
-    },
-    {
-      key: 2,
-      name: '全屏广告-开通会员弹窗',
-      desc: '关闭首页弹出的「开通会员畅听VIP海量曲库」弹窗',
-      matchRoot: true,
-      matchTime: 10000,
-      actionMaximum: 1,
-      resetMatch: 'app',
-      rules: [
         {
-          activityIds: '.activities.MainActivity',
-          // 弹窗由 WebView 渲染，关闭按钮 X 无 id/text/desc，借用同一父节点下的标题文字定位
+          key: 1,
+          name: '开通会员弹窗',
           matches:
-            '@TextView[text=""][index=0][childCount=0][visibleToUser=true] < [childCount>5] > [text="开通会员畅听VIP海量曲库"]',
+            '[text*="开通会员"][visibleToUser=true] -n @TextView[vid=null][text=""][desc=null][width.minus(height)<10 && height.minus(width)<10] < [childCount>5] < * <2 View <<4 [vid="webView"]',
           snapshotUrls: 'https://i.gkd.li/i/37069059',
+          exampleUrls: 'https://e.gkd.li/382adbf7-5e16-4958-ad7d-ca94e2b9cc86',
         },
       ],
     },
